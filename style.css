@@ -751,6 +751,38 @@ ul.taxonomy-filter-links li.is-active a {
 	color: var(--gd-primary-dark);
 }
 
+/* Language switcher (goldor/language-switcher): DE · FR, the current one
+   plain, the other a link. */
+.lang-switch {
+	display: flex;
+	align-items: center;
+	font-family: var(--gd-ui);
+	font-size: 0.8125rem;
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+}
+
+.lang-switch__item + .lang-switch__item::before {
+	content: "·";
+	margin-inline: 6px;
+	color: var(--gd-muted);
+}
+
+.lang-switch a.lang-switch__item {
+	color: var(--gd-muted);
+}
+
+.lang-switch a.lang-switch__item:hover {
+	color: var(--gd-primary-dark);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.lang-switch__item.is-current {
+	color: var(--gd-ink);
+	font-weight: 600;
+}
+
 /* The header template part's wrapper is exactly as tall as the header, which
    would leave position: sticky nothing to stick within; dissolving it lets
    the header stick to the page while the service bar above scrolls away. */
@@ -810,10 +842,53 @@ ul.taxonomy-filter-links li.is-active a {
 	text-underline-offset: 3px;
 }
 
-/* With the bar showing, the header itself no longer needs the account link. */
+/* In the bar the switcher joins the account link on the right; the shortcuts
+   keep the left. */
+.service-bar .lang-switch {
+	margin-left: auto;
+}
+
+.service-bar .lang-switch__item.is-current,
+.service-bar .lang-switch__item + .lang-switch__item::before {
+	color: #fff;
+}
+
+.service-bar .lang-switch a.lang-switch__item {
+	color: rgba(255, 255, 255, 0.72);
+}
+
+.service-bar .lang-switch a.lang-switch__item:hover {
+	color: #fff;
+}
+
+/* With the bar showing, the header itself no longer needs the account link
+   or the language switcher. */
 @media (min-width: 600px) {
-	.has-service-bar .site-header__end .account-link {
+	.has-service-bar .site-header__end .account-link,
+	.has-service-bar .site-header__end .lang-switch {
 		display: none;
+	}
+}
+
+/* On phones the header keeps only the way out: the other language, with a
+   44px hit area like the icons beside it. */
+@media (max-width: 599px) {
+	.site-header__end .lang-switch__item.is-current {
+		display: none;
+	}
+
+	.site-header__end .lang-switch__item + .lang-switch__item::before {
+		content: none;
+	}
+
+	.site-header__end .lang-switch a.lang-switch__item {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		height: 44px;
+		font-weight: 600;
+		color: var(--gd-ink);
 	}
 }
 
@@ -2615,8 +2690,8 @@ p.is-style-goldor-note,
 }
 
 /* Pages still need the reading measure; articles get it from .entry-body. */
-.page .wp-block-post-title,
-.page .wp-block-post-content {
+.section--page .wp-block-post-title,
+.section--page-body .wp-block-post-content {
 	max-width: var(--gd-measure);
 	margin-inline: auto;
 }

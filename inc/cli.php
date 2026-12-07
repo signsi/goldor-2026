@@ -41,12 +41,15 @@ function goldor_cli_nachfuehren( $args, $assoc ) {
 
 	WP_CLI::log( 'Gold’Or: nachführen' );
 
-	// 1. Musterbeitrag.
-	if ( goldor_musterbeitrag_id() ) {
-		WP_CLI::log( '  ✓ Musterbeitrag vorhanden (#' . goldor_musterbeitrag_id() . ')' );
-	} else {
-		$id = goldor_musterbeitrag_build();
-		WP_CLI::log( $id ? '  + Musterbeitrag angelegt (#' . $id . ', privat)' : '  ! Musterbeitrag konnte nicht angelegt werden' );
+	// 1. Musterbeiträge (Fachartikel und News).
+	foreach ( goldor_musterbeitrag_types() as $type => $config ) {
+		$label = 'Musterbeitrag ' . $config['label'];
+		if ( goldor_musterbeitrag_id( $type ) ) {
+			WP_CLI::log( '  ✓ ' . $label . ' vorhanden (#' . goldor_musterbeitrag_id( $type ) . ')' );
+		} else {
+			$id = goldor_musterbeitrag_build( $type );
+			WP_CLI::log( $id ? '  + ' . $label . ' angelegt (#' . $id . ', privat)' : '  ! ' . $label . ' konnte nicht angelegt werden' );
+		}
 	}
 
 	// 2. Empfehlungen: stamp the current picks so /empfohlen/ lists them.
@@ -118,3 +121,126 @@ function goldor_cli_nachfuehren( $args, $assoc ) {
 	WP_CLI::success( 'Fertig.' );
 }
 WP_CLI::add_command( 'goldor nachfuehren', 'goldor_cli_nachfuehren' );
+
+/**
+ * Plugins that are gone but left large autoloaded options behind: plugin
+ * folders => option name patterns (SQL LIKE).
+ */
+const GOLDOR_CLI_PLUGIN_RESTE = array(
+	'Ultimate Branding'           => array(
+		'ordner'   => array( 'ultimate-branding', 'branda-white-labeling' ),
+		'optionen' => array( 'ub\_%' ),
+	),
+	'Admin and Site Enhancements' => array(
+		'ordner'   => array( 'admin-site-enhancements', 'admin-site-enhancements-pro' ),
+		'optionen' => array( 'admin\_site\_enhancements%' ),
+	),
+);
+
+/**
+ * Räumt die Datenbank auf: alte Revisionen, Autoload-Reste entfernter Plugins, abgelaufene Transients.
+ *
+ * Ohne --ausfuehren zeigt der Befehl nur, was er tun würde. Vorher in WPorbit
+ * eine Sicherung anlegen.
+ *
+ * ## OPTIONS
+ *
+ * [--behalten=<anzahl>]
+ * : So viele Revisionen bleiben pro Beitrag stehen, die neuesten.
+ * ---
+ * default: 5
+ * ---
+ *
+ * [--ausfuehren]
+ * : Wirklich löschen. Ohne diese Option ändert der Befehl nichts.
+ *
+ * ## EXAMPLES
+ *
+ *     wp goldor aufraeumen
+ *     wp goldor aufraeumen --ausfuehren
+ *
+ * @when after_wp_load
+ */
+function goldor_cli_aufraeumen( $args, $assoc ) {
+	global $wpdb;
+
+	$keep = max( 0, (int) $assoc['behalten'] );
+	$run  = ! empty( $assoc['ausfuehren'] );
+
+	WP_CLI::log( 'Gold’Or: aufräumen' . ( $run ? '' : ' (Probelauf, nichts wird geändert)' ) );
+
+	// 1. Revisions beyond the newest $keep per post, with their meta (ACF
+	// stores every field again for each revision).
+	$ids = array_map(
+		'intval',
+		$wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT ID FROM (
+					SELECT ID, ROW_NUMBER() OVER ( PARTITION BY post_parent ORDER BY post_date DESC, ID DESC ) AS rn
+					FROM {$wpdb->posts} WHERE post_type = 'revision'
+				) r WHERE rn > %d",
+				$keep
+			)
+		)
+	);
+	$meta = 0;
+	foreach ( array_chunk( $ids, 500 ) as $chunk ) {
+		$in    = implode( ',', $chunk );
+		$meta += (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE post_id IN ($in)" ); // phpcs:ignore WordPress.DB.PreparedSQL
+		if ( $run ) {
+			$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE post_id IN ($in)" ); // phpcs:ignore WordPress.DB.PreparedSQL
+			$wpdb->query( "DELETE FROM {$wpdb->posts} WHERE post_type = 'revision' AND ID IN ($in)" ); // phpcs:ignore WordPress.DB.PreparedSQL
+		}
+	}
+	WP_CLI::log( sprintf( '  %s %d Revisionen (älter als die %d neuesten pro Beitrag), %d Meta-Zeilen', $run ? '−' : '·', count( $ids ), $keep, $meta ) );
+
+	// 2. Meta rows whose post no longer exists.
+	$orphans = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->postmeta} m LEFT JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE p.ID IS NULL" );
+	if ( $run && $orphans ) {
+		$wpdb->query( "DELETE m FROM {$wpdb->postmeta} m LEFT JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE p.ID IS NULL" );
+	}
+	WP_CLI::log( sprintf( '  %s %d verwaiste Meta-Zeilen', $run ? '−' : '·', $orphans ) );
+
+	// 3. Autoloaded options of plugins that are no longer installed: autoload
+	// off, values kept, so a reinstalled plugin finds its settings again.
+	foreach ( GOLDOR_CLI_PLUGIN_RESTE as $name => $rest ) {
+		$installed = false;
+		foreach ( $rest['ordner'] as $dir ) {
+			$installed = $installed || file_exists( WP_PLUGIN_DIR . '/' . $dir );
+		}
+		if ( $installed ) {
+			WP_CLI::log( '  ✓ ' . $name . ' ist installiert, Optionen bleiben' );
+			continue;
+		}
+		foreach ( $rest['optionen'] as $like ) {
+			$rows = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT option_name, LENGTH(option_value) AS size FROM {$wpdb->options} WHERE option_name LIKE %s AND autoload IN ( 'yes', 'on', 'auto', 'auto-on' )",
+					$like
+				)
+			);
+			if ( ! $rows ) {
+				continue;
+			}
+			if ( $run ) {
+				wp_set_option_autoload_values( array_fill_keys( wp_list_pluck( $rows, 'option_name' ), false ) );
+			}
+			WP_CLI::log( sprintf( '  %s %s: %d Optionen (%d KB) nicht mehr bei jedem Aufruf laden', $run ? '−' : '·', $name, count( $rows ), array_sum( wp_list_pluck( $rows, 'size' ) ) / 1024 ) );
+		}
+	}
+
+	// 4. Expired transients (WordPress clears them only once a day).
+	$expired = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s AND option_value < %d", $wpdb->esc_like( '_transient_timeout_' ) . '%', time() ) );
+	if ( $run ) {
+		delete_expired_transients( true );
+	}
+	WP_CLI::log( sprintf( '  %s %d abgelaufene Transients', $run ? '−' : '·', $expired ) );
+
+	if ( $run ) {
+		wp_cache_flush();
+		WP_CLI::success( 'Aufgeräumt.' );
+	} else {
+		WP_CLI::success( 'Probelauf. Mit --ausfuehren wird gelöscht – vorher in WPorbit sichern.' );
+	}
+}
+WP_CLI::add_command( 'goldor aufraeumen', 'goldor_cli_aufraeumen' );

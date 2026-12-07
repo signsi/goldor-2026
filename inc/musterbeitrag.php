@@ -1,9 +1,11 @@
 <?php
 /**
- * The "Musterbeitrag": one Fachartikel that shows every building block the
- * site renders — lead, headings, lists, quote, picture with caption, gallery,
- * video, table, small print and the slider gallery — each explained in its
- * own words. It is the editors' template and a source of ideas.
+ * The "Musterbeitrag": one entry that shows every building block the site
+ * renders — lead, headings, lists, quote, picture with caption, floated
+ * picture, gallery, slider, video, table, Infobox, accordion, buttons and
+ * small print — each explained in its own words. It is the editors' template
+ * and a source of ideas. There is one per type that has its own single view:
+ * a Fachartikel and a News entry.
  *
  * It ships as code, not content: the Handbuch creates it on request, with
  * pictures picked from the site's own media library, so it works the same on
@@ -16,9 +18,51 @@
 
 const GOLDOR_MUSTER_OPTION = 'goldor_musterbeitrag_id';
 
-function goldor_musterbeitrag_id() {
-	$id = (int) get_option( GOLDOR_MUSTER_OPTION, 0 );
+/**
+ * The types that get a Musterbeitrag, keyed by post type.
+ */
+function goldor_musterbeitrag_types() {
+	return array(
+		'artikel' => array(
+			'option' => GOLDOR_MUSTER_OPTION,
+			'label'  => 'Fachartikel',
+			'title'  => 'Musterbeitrag: alle Bausteine auf einen Blick',
+		),
+		'post'    => array(
+			'option' => 'goldor_musterbeitrag_news_id',
+			'label'  => 'News',
+			'title'  => 'Muster-News: alle Bausteine auf einen Blick',
+		),
+	);
+}
+
+/**
+ * A known type from a request value; anything else is the Fachartikel.
+ */
+function goldor_musterbeitrag_type( $type ) {
+	$type = sanitize_key( (string) $type );
+	return isset( goldor_musterbeitrag_types()[ $type ] ) ? $type : 'artikel';
+}
+
+function goldor_musterbeitrag_id( $type = 'artikel' ) {
+	$types = goldor_musterbeitrag_types();
+	$id    = (int) get_option( $types[ goldor_musterbeitrag_type( $type ) ]['option'], 0 );
 	return $id && get_post( $id ) && 'trash' !== get_post_status( $id ) ? $id : 0;
+}
+
+/**
+ * The ids of every Musterbeitrag that exists, also trashed or edited ones,
+ * so none of them ever surfaces in a list.
+ */
+function goldor_musterbeitrag_ids() {
+	$ids = array();
+	foreach ( goldor_musterbeitrag_types() as $type ) {
+		$id = (int) get_option( $type['option'], 0 );
+		if ( $id ) {
+			$ids[] = $id;
+		}
+	}
+	return $ids;
 }
 
 /**
@@ -104,6 +148,15 @@ function goldor_musterbeitrag_content( $images ) {
 			. "<!-- /wp:gallery -->\n\n";
 	}
 
+	$float    = '';
+	$float_id = isset( $images['gallery'][4] ) ? $images['gallery'][4] : $images['inline'];
+	if ( $float_id ) {
+		$src   = wp_get_attachment_image_url( $float_id, 'medium' );
+		$float = "<!-- wp:image {\"id\":{$float_id},\"sizeSlug\":\"medium\",\"linkDestination\":\"none\",\"align\":\"right\"} -->\n"
+			. '<figure class="wp-block-image alignright size-medium"><img src="' . esc_url( $src ) . '" alt="" class="wp-image-' . $float_id . '"/><figcaption class="wp-element-caption">Kleines Bild rechts, vom Text umflossen.</figcaption></figure>' . "\n"
+			. "<!-- /wp:image -->\n\n";
+	}
+
 	$home    = esc_url( home_url( '/' ) );
 	$classic = <<<HTML
 <p><em>Das ist der Lead: der erste Absatz, ganz kursiv und höchstens 400 Zeichen lang. Die Website setzt ihn gross unter den Titel, über das Bild. Er sagt in zwei, drei Sätzen, worum es geht und warum es die Leserin interessiert.</em></p>
@@ -119,6 +172,10 @@ function goldor_musterbeitrag_content( $images ) {
 <h3>Kleinerer Zwischentitel – „Überschrift 3“</h3>
 
 <p>Für eine zweite Ebene innerhalb eines Abschnitts, etwa für die einzelnen Preisträger einer Auszeichnung.</p>
+
+<h4>Dritte Ebene – „Überschrift 4“</h4>
+
+<p>Nur selten nötig, etwa für Unterpunkte in einem langen Ratgeber.</p>
 
 <h2>Listen</h2>
 
@@ -181,6 +238,78 @@ https://www.youtube.com/watch?v=k66pvCUjjIM
 </table>
 HTML;
 
+	$blocks = <<<HTML
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Bild links oder rechts im Text</h2>
+<!-- /wp:heading -->
+
+{$float}<!-- wp:paragraph -->
+<p>Ein kleines Bild kann neben dem Text stehen: Block <strong>„Bild“</strong> einfügen, Grösse „Mittel“ wählen und in der Werkzeugleiste „Rechts ausrichten“. Der Text fliesst dann um das Bild herum. Das passt zu Porträts und Produktbildern, die nicht die ganze Textbreite brauchen. Damit das Bild nicht in den nächsten Abschnitt ragt, sollte daneben genug Text stehen, mindestens zwei Absätze.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Auf dem Handy steht das Bild über dem Text, weil neben ihm kein Platz bleibt. Eine Legende ist auch hier möglich und steht direkt unter dem Bild.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Infobox</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Für Fakten, die neben dem Text stehen: Firmenangaben, Öffnungszeiten, Hintergrund. Block <strong>„Gruppe“</strong> einfügen und rechts unter <strong>Stile</strong> „Infobox“ wählen. Die erste Zeile wird zum kleinen Titel.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"is-style-goldor-note"} -->
+<div class="wp-block-group is-style-goldor-note"><!-- wp:paragraph -->
+<p>Atelier Muster, Zürich</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Gegründet 1998, sechs Mitarbeitende. Schwerpunkt: Trauringe und Einzelstücke aus recyceltem Gold. Geöffnet Dienstag bis Samstag.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Akkordeon</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Für Fragen und Antworten oder Details, die nicht alle lesen müssen. Block <strong>„Details“</strong> einfügen: Die erste Zeile ist sichtbar, ein Klick klappt den Rest auf.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Wie lange dauert die Lehre als Goldschmiedin?</summary><!-- wp:paragraph -->
+<p>Vier Jahre, mit dem Abschluss EFZ. Danach sind Weiterbildungen bis zum eidgenössischen Diplom möglich.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Woran erkenne ich einen echten Edelstein?</summary><!-- wp:paragraph -->
+<p>Sicher nur im Labor. Ein Zertifikat eines anerkannten Instituts gibt Auskunft über Art, Herkunft und Behandlung.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Buttons</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Für einen klaren nächsten Schritt, etwa Anmeldung oder Ticketkauf. Block <strong>„Buttons“</strong>: Der runde Button ist die Hauptaktion, nur einer pro Beitrag. Weitere Buttons bekommen den Stil „Nebenaktion“.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{$home}">Jetzt anmelden</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-secondary"} -->
+<div class="wp-block-button is-style-secondary"><a class="wp-block-button__link wp-element-button" href="{$home}">Programm ansehen</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+
+HTML;
+
 	$small = <<<HTML
 
 <h5>Titelbild: So steht ein Bildnachweis. Format „Überschrift 5“ – die Website setzt es als Anmerkung, nicht als Überschrift.</h5>
@@ -189,7 +318,7 @@ HTML;
 Name Vorname schreibt über Schmuckdesign und junge Ateliers. Auch Hinweise zu einer Serie oder zur Quelle stehen so.</h5>
 HTML;
 
-	return $classic . "\n\n" . $slider . $small;
+	return $classic . "\n\n" . $slider . $blocks . $small;
 }
 
 /**
@@ -200,7 +329,7 @@ function goldor_musterbeitrag_create() {
 		wp_die( esc_html__( 'Keine Berechtigung.', 'goldor' ) );
 	}
 
-	goldor_musterbeitrag_build();
+	goldor_musterbeitrag_build( goldor_musterbeitrag_type( isset( $_GET['type'] ) ? wp_unslash( $_GET['type'] ) : '' ) ); // phpcs:ignore WordPress.Security.NonceVerification -- checked above.
 	wp_safe_redirect( goldor_handbuch_url( 'muster' ) );
 	exit;
 }
@@ -209,26 +338,28 @@ add_action( 'admin_post_goldor_musterbeitrag', 'goldor_musterbeitrag_create' );
 /**
  * Builds the template (or rebuilds it in place) and returns its id.
  */
-function goldor_musterbeitrag_build() {
+function goldor_musterbeitrag_build( $type = 'artikel' ) {
+	$type   = goldor_musterbeitrag_type( $type );
+	$config = goldor_musterbeitrag_types()[ $type ];
 	$images = goldor_musterbeitrag_pick_images();
 	$data   = array(
-		'post_type'      => 'artikel',
+		'post_type'      => $type,
 		'post_status'    => 'private',
-		'post_title'     => 'Musterbeitrag: alle Bausteine auf einen Blick',
+		'post_title'     => $config['title'],
 		'post_content'   => goldor_musterbeitrag_content( $images ),
 		'post_excerpt'   => 'Der Musterbeitrag zeigt alle Bausteine, die die Website gestaltet – als Vorlage und zur Ideengebung.',
 		'post_date'      => '2001-01-01 08:00:00',
 		'comment_status' => 'closed',
 	);
 
-	$id = goldor_musterbeitrag_id();
+	$id = goldor_musterbeitrag_id( $type );
 	if ( $id ) {
 		$data['ID'] = $id;
 		wp_update_post( $data );
 	} else {
 		$data['post_author'] = get_current_user_id();
 		$id                  = wp_insert_post( $data );
-		update_option( GOLDOR_MUSTER_OPTION, $id, false );
+		update_option( $config['option'], $id, false );
 	}
 
 	if ( $id && ! is_wp_error( $id ) ) {
@@ -248,7 +379,8 @@ function goldor_musterbeitrag_build() {
  * image and fields, opened in the editor.
  */
 function goldor_musterbeitrag_copy() {
-	$source = goldor_musterbeitrag_id();
+	$type   = goldor_musterbeitrag_type( isset( $_GET['type'] ) ? wp_unslash( $_GET['type'] ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification -- checked below.
+	$source = goldor_musterbeitrag_id( $type );
 	if ( ! $source || ! current_user_can( 'edit_posts' ) || ! check_admin_referer( 'goldor_musterbeitrag_copy' ) ) {
 		wp_die( esc_html__( 'Keine Berechtigung.', 'goldor' ) );
 	}
@@ -256,7 +388,7 @@ function goldor_musterbeitrag_copy() {
 	$post = get_post( $source );
 	$id   = wp_insert_post(
 		array(
-			'post_type'    => 'artikel',
+			'post_type'    => $type,
 			'post_status'  => 'draft',
 			'post_title'   => 'Neuer Beitrag (aus Vorlage)',
 			'post_content' => $post->post_content,
@@ -284,31 +416,35 @@ add_action( 'admin_post_goldor_musterbeitrag_copy', 'goldor_musterbeitrag_copy' 
  * The Handbuch section: what the template holds and the buttons for it.
  */
 function goldor_musterbeitrag_section_html() {
-	$id     = goldor_musterbeitrag_id();
-	$create = wp_nonce_url( admin_url( 'admin-post.php?action=goldor_musterbeitrag' ), 'goldor_musterbeitrag' );
-	$copy   = wp_nonce_url( admin_url( 'admin-post.php?action=goldor_musterbeitrag_copy' ), 'goldor_musterbeitrag_copy' );
-
-	$html = '<p>Ein Fachartikel, der alle Bausteine zeigt, die die Website gestaltet – jeder mit einem kurzen Satz, wie ihr ihn im Editor setzt. Als Vorlage für neue Beiträge und zur Ideengebung.</p>'
+	$html = '<p>Je ein Fachartikel und eine News, die alle Bausteine zeigen, die die Website gestaltet – jeder mit einem kurzen Satz, wie ihr ihn im Editor setzt. Als Vorlage für neue Beiträge und zur Ideengebung.</p>'
 		. '<ul class="gd-hb__list">'
 		. '<li>Obertitel, Lead und Titelbild (automatische Darstellung)</li>'
-		. '<li>Text mit Hervorhebungen und Link, Zwischentitel 2 und 3</li>'
+		. '<li>Text mit Hervorhebungen und Link, Zwischentitel 2, 3 und 4</li>'
 		. '<li>Aufzählung und nummerierte Liste, Zitat</li>'
-		. '<li>Bild im Text mit Legende, Galerie, Bildfolge als Slider – alle mit Lightbox</li>'
-		. '<li>Video, Tabelle, Bildnachweis und „Über den Autor“ als Kleingedrucktes</li>'
+		. '<li>Bild im Text mit Legende, Bild vom Text umflossen, Galerie, Bildfolge als Slider – alle mit Lightbox</li>'
+		. '<li>Video, Tabelle, Infobox, Akkordeon, Buttons</li>'
+		. '<li>Bildnachweis und „Über den Autor“ als Kleingedrucktes</li>'
 		. '</ul>';
 
-	if ( $id ) {
-		$html .= '<p class="gd-hb__actions">'
-			. '<a class="button button-primary" href="' . esc_url( get_permalink( $id ) ) . '" target="_blank" rel="noopener">Musterbeitrag ansehen</a> '
-			. '<a class="button" href="' . esc_url( $copy ) . '">Als Vorlage verwenden</a> '
-			. '<a class="button" href="' . esc_url( get_edit_post_link( $id ) ) . '">Im Editor öffnen</a> '
-			. '<a class="button-link" href="' . esc_url( $create ) . '">Neu aufbauen</a>'
-			. '</p>'
-			. '<p class="gd-hb__note">Der Musterbeitrag ist privat: Nur Angemeldete sehen ihn, er erscheint in keiner Liste der Website. „Als Vorlage verwenden“ legt einen neuen Entwurf mit Text und Titelbild an. „Neu aufbauen“ stellt den Musterbeitrag wieder her, falls er verändert wurde.</p>';
-	} else {
-		$html .= '<p class="gd-hb__actions"><a class="button button-primary" href="' . esc_url( $create ) . '">Musterbeitrag anlegen</a></p>'
-			. '<p class="gd-hb__note">Legt den Musterbeitrag privat an, mit Bildern aus eurer Mediathek. Er erscheint auf keiner öffentlichen Seite.</p>';
+	foreach ( goldor_musterbeitrag_types() as $type => $config ) {
+		$id     = goldor_musterbeitrag_id( $type );
+		$create = wp_nonce_url( admin_url( 'admin-post.php?action=goldor_musterbeitrag&type=' . $type ), 'goldor_musterbeitrag' );
+		$copy   = wp_nonce_url( admin_url( 'admin-post.php?action=goldor_musterbeitrag_copy&type=' . $type ), 'goldor_musterbeitrag_copy' );
+
+		$html .= '<h3>' . esc_html( $config['label'] ) . '</h3>';
+		if ( $id ) {
+			$html .= '<p class="gd-hb__actions">'
+				. '<a class="button button-primary" href="' . esc_url( get_permalink( $id ) ) . '" target="_blank" rel="noopener">Ansehen</a> '
+				. '<a class="button" href="' . esc_url( $copy ) . '">Als Vorlage verwenden</a> '
+				. '<a class="button" href="' . esc_url( get_edit_post_link( $id ) ) . '">Im Editor öffnen</a> '
+				. '<a class="button-link" href="' . esc_url( $create ) . '">Neu aufbauen</a>'
+				. '</p>';
+		} else {
+			$html .= '<p class="gd-hb__actions"><a class="button button-primary" href="' . esc_url( $create ) . '">' . esc_html( $config['label'] ) . '-Muster anlegen</a></p>';
+		}
 	}
+
+	$html .= '<p class="gd-hb__note">Die Musterbeiträge sind privat: Nur Angemeldete sehen sie, sie erscheinen in keiner Liste der Website. „Als Vorlage verwenden“ legt einen neuen Entwurf mit Text und Titelbild an. „Neu aufbauen“ stellt einen Musterbeitrag wieder her, falls er verändert wurde.</p>';
 
 	return $html;
 }
@@ -322,9 +458,9 @@ function goldor_musterbeitrag_exclude( $query ) {
 	if ( is_admin() || $query->is_singular() ) {
 		return;
 	}
-	$id = (int) get_option( GOLDOR_MUSTER_OPTION, 0 );
-	if ( $id ) {
-		$query->set( 'post__not_in', array_merge( (array) $query->get( 'post__not_in' ), array( $id ) ) );
+	$ids = goldor_musterbeitrag_ids();
+	if ( $ids ) {
+		$query->set( 'post__not_in', array_merge( (array) $query->get( 'post__not_in' ), $ids ) );
 	}
 }
 add_action( 'pre_get_posts', 'goldor_musterbeitrag_exclude' );
@@ -334,6 +470,6 @@ add_action( 'pre_get_posts', 'goldor_musterbeitrag_exclude' );
  * its own name.
  */
 function goldor_musterbeitrag_title_format( $format, $post ) {
-	return $post && (int) $post->ID === (int) get_option( GOLDOR_MUSTER_OPTION, 0 ) ? '%s' : $format;
+	return $post && in_array( (int) $post->ID, goldor_musterbeitrag_ids(), true ) ? '%s' : $format;
 }
 add_filter( 'private_title_format', 'goldor_musterbeitrag_title_format', 10, 2 );

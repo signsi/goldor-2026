@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "goldor/language-switcher",
+	"title": "Sprachschalter",
+	"category": "goldor",
+	"icon": "translation",
+	"description": "DE · FR: links to the current page in the other language, or to that language's home page when there is no translation.",
+	"textdomain": "goldor",
+	"editorScript": "goldor-block-language-switcher-edit",
+	"render": "file:./render.php",
+	"supports": {
+		"html": false
+	}
+}

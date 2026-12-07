@@ -29,6 +29,7 @@ if ( ! $related || ! $related->have_posts() ) {
 if ( ! $related->have_posts() ) {
 	return;
 }
+update_post_thumbnail_cache( $related );
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => 'related-posts' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 	<h2 class="related-posts__title"><?php esc_html_e( 'Weitere Artikel', 'goldor' ); ?></h2>
