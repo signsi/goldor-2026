@@ -88,6 +88,9 @@ $query = new WP_Query( $query_args );
 if ( ! $query->have_posts() ) {
 	return;
 }
+// Core only primes thumbnails for the main loop; without this every card
+// loads its image post and meta one by one.
+update_post_thumbnail_cache( $query );
 
 $section_link_label = $link_label ? $link_label : __( 'Alle Einträge', 'goldor' );
 ?>

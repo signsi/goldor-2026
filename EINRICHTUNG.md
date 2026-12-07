@@ -529,3 +529,19 @@ done
 
 Alle 200. Dann im Backend das **Handbuch** öffnen: „Heute“ zeigt die aktuelle Top-Story, der Abschnitt
 Musterbeitrag die Buttons „Ansehen“ und „Als Vorlage verwenden“.
+
+## 17. Datenbank aufräumen
+
+Das Theme behält pro Beitrag die fünf neuesten Revisionen (`goldor_revisions_to_keep` in `functions.php`).
+Ältere Revisionen bleiben stehen, bis sie jemand löscht. Weil ACF bei jeder Revision alle Felder mitspeichert,
+machten sie im November 2026 den Grossteil der Tabelle `wp_postmeta` aus.
+
+```bash
+wp goldor aufraeumen               # Probelauf: zeigt nur, was gelöscht würde
+wp goldor aufraeumen --ausfuehren  # löscht; vorher in WPorbit eine Sicherung anlegen
+```
+
+Der Befehl löscht Revisionen, die über die fünf neuesten hinausgehen, samt ihren Meta-Zeilen. Dazu entfernt er
+verwaiste Meta-Zeilen und abgelaufene Transients. Die Optionen von entfernten Plugins (Ultimate Branding,
+Admin and Site Enhancements) lädt WordPress danach nicht mehr bei jedem Aufruf; die Werte bleiben erhalten.
+Ein zweiter Lauf findet nichts mehr. Mit `--behalten=<anzahl>` bleiben mehr oder weniger Revisionen stehen.

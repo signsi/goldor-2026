@@ -49,6 +49,17 @@ function goldor_image_sizes() {
 add_action( 'after_setup_theme', 'goldor_image_sizes' );
 
 /**
+ * Five revisions per entry. ACF saves every field again with each revision,
+ * so unlimited revisions made up most of the postmeta table; older ones go
+ * with `wp goldor aufraeumen`. A WP_POST_REVISIONS in wp-config.php still wins
+ * where it is lower.
+ */
+function goldor_revisions_to_keep( $num ) {
+	return ( $num >= 0 && $num < 5 ) ? $num : 5;
+}
+add_filter( 'wp_revisions_to_keep', 'goldor_revisions_to_keep' );
+
+/**
  * Block-theme backend logic: CPTs, taxonomies, meta, dynamic blocks, iCal endpoint.
  */
 require get_template_directory() . '/block-theme-logic.php';
@@ -440,6 +451,10 @@ function goldor_filter_orderby( $query ) {
 	}
 	if ( $query->is_post_type_archive( 'lieferant' ) ) {
 		$query->set( 'posts_per_page', 16 );
+	}
+	// Job tiles sit three (or two) to a row, so 18 fills every row.
+	if ( $query->is_post_type_archive( 'job' ) || $query->is_tax( 'job-kategorie' ) ) {
+		$query->set( 'posts_per_page', 18 );
 	}
 }
 add_action( 'pre_get_posts', 'goldor_filter_orderby' );

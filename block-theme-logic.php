@@ -310,9 +310,12 @@ function goldor_block_get_active_ad( $type = 'Skyscraper' ) {
 	}
 
 	$ad_query->the_post();
-	$thumb_id = get_post_meta( get_the_ID(), 'werbemittel', true );
-	$image    = $thumb_id ? wp_get_attachment_image_src( $thumb_id, 'full' ) : false;
-	$mobile   = wp_get_attachment_image_src( (int) get_post_meta( get_the_ID(), 'werbemittel_mobil', true ), 'full' );
+	$thumb_id  = (int) get_post_meta( get_the_ID(), 'werbemittel', true );
+	$mobile_id = (int) get_post_meta( get_the_ID(), 'werbemittel_mobil', true );
+	// Both images in one query instead of a post and a meta lookup each.
+	_prime_post_caches( array_filter( array( $thumb_id, $mobile_id ) ), false, true );
+	$image  = $thumb_id ? wp_get_attachment_image_src( $thumb_id, 'full' ) : false;
+	$mobile = $mobile_id ? wp_get_attachment_image_src( $mobile_id, 'full' ) : false;
 	$url      = get_post_meta( get_the_ID(), 'url', true );
 
 	$ad = array(
@@ -464,8 +467,8 @@ function goldor_is_cutout_image( $attachment_id ) {
 function goldor_card_media_classes( $post_id ) {
 	$thumb_id = get_post_thumbnail_id( $post_id );
 	$classes  = 'story-card__media';
-	// A supplier's image is its logo: shown whole, never cropped to the frame.
-	if ( $thumb_id && ( goldor_is_cutout_image( $thumb_id ) || 'lieferant' === get_post_type( $post_id ) ) ) {
+	// A supplier's or job's image is its logo: shown whole, never cropped to the frame.
+	if ( $thumb_id && ( goldor_is_cutout_image( $thumb_id ) || in_array( get_post_type( $post_id ), array( 'lieferant', 'job' ), true ) ) ) {
 		$classes .= ' is-cutout';
 	}
 	// An issue's image is its cover, so its frame keeps the cover's format.
@@ -1035,11 +1038,17 @@ function goldor_service_links() {
 		35  => __( 'Inserat aufgeben', 'goldor' ),
 	);
 
+	// WPML rewrites links to the German page onto its translation, so an
+	// unpublished translation means the link is left out, not redirected.
+	$ids = array();
+	foreach ( $pages as $page_id => $fallback ) {
+		$ids[ $page_id ] = (int) apply_filters( 'wpml_object_id', $page_id, 'page', true );
+	}
+	_prime_post_caches( array_values( $ids ), false, false );
+
 	$links = array();
 	foreach ( $pages as $page_id => $fallback ) {
-		// WPML rewrites links to the German page onto its translation, so an
-		// unpublished translation means the link is left out, not redirected.
-		$id = apply_filters( 'wpml_object_id', $page_id, 'page', true );
+		$id = $ids[ $page_id ];
 		if ( 'publish' !== get_post_status( $id ) ) {
 			continue;
 		}

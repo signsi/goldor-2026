@@ -52,6 +52,7 @@ if ( $cat_id ) {
 }
 
 $query = new WP_Query( $args );
+update_post_thumbnail_cache( $query );
 $terms = get_terms( array( 'taxonomy' => 'kalender-kategorie', 'hide_empty' => true ) );
 ?>
 <div <?php echo get_block_wrapper_attributes(); // phpcs:ignore ?>>
