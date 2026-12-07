@@ -85,7 +85,9 @@ require get_template_directory() . '/inc/cli.php';
  * Assets
  */
 function goldor_scripts() {
-	wp_enqueue_style( 'goldor-style', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+	// The file's own date, not the theme version: that never changes between
+	// edits, so browsers kept serving the old stylesheet from their cache.
+	wp_enqueue_style( 'goldor-style', get_stylesheet_uri(), array(), (string) filemtime( get_stylesheet_directory() . '/style.css' ) );
 
 	wp_enqueue_style( 'goldor-fonts', goldor_fonts_url(), array(), null );
 
