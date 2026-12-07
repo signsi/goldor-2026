@@ -9,6 +9,13 @@
 	"textdomain": "goldor",
 	"editorScript": "goldor-block-language-switcher-edit",
 	"render": "file:./render.php",
+	"attributes": {
+		"placement": {
+			"type": "string",
+			"enum": [ "bar", "header" ],
+			"default": "bar"
+		}
+	},
 	"supports": {
 		"html": false
 	}
