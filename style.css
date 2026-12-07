@@ -861,17 +861,16 @@ ul.taxonomy-filter-links li.is-active a {
 	color: #fff;
 }
 
-/* With the bar showing, the header itself no longer needs the account link
-   or the language switcher. */
+/* With the bar showing, the header itself no longer needs the account link.
+   (The header's language switcher is not rendered at all then.) */
 @media (min-width: 600px) {
-	.has-service-bar .site-header__end .account-link,
-	.has-service-bar .site-header__end .lang-switch {
+	.has-service-bar .site-header__end .account-link {
 		display: none;
 	}
 }
 
-/* On phones the header keeps only the way out: the other language, with a
-   44px hit area like the icons beside it. */
+/* With the bar off, the header's switcher on phones keeps only the way out:
+   the other language, with a 44px hit area like the icons beside it. */
 @media (max-width: 599px) {
 	.site-header__end .lang-switch__item.is-current {
 		display: none;

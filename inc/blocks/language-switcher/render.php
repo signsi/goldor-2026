@@ -5,14 +5,20 @@
  * page instead, so the switch never leads nowhere. Renders nothing without
  * WPML or with only one language.
  *
- * It sits twice in the header part, in the service bar and in the header
- * itself; CSS shows the one that fits (see .lang-switch in style.css).
+ * The header part holds it twice, but only one ever renders: the service
+ * bar's while the bar is on (on phones the main menu then carries the other
+ * language, see goldor_nav_service_links()), the header's while it is off.
  *
  * @package goldor
  */
 
-$languages = apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0, 'orderby' => 'code', 'order' => 'asc' ) );
-if ( empty( $languages ) || count( $languages ) < 2 ) {
+$placement = isset( $attributes['placement'] ) ? $attributes['placement'] : 'bar';
+if ( 'header' === $placement && goldor_service_bar_enabled() ) {
+	return;
+}
+
+$languages = goldor_languages();
+if ( ! $languages ) {
 	return;
 }
 

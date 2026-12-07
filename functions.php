@@ -273,10 +273,31 @@ function goldor_nav_service_links( $block_content, $block ) {
 			esc_html( $link['label'] )
 		);
 	}
+	// The bar's language switcher, too: the other language, by its own name.
+	foreach ( goldor_languages() as $language ) {
+		if ( empty( $language['active'] ) ) {
+			$items .= sprintf(
+				'<li class="wp-block-navigation-item service-nav-item"><a class="wp-block-navigation-item__content" href="%1$s" hreflang="%2$s" lang="%2$s"><span class="wp-block-navigation-item__label">%3$s</span></a></li>',
+				esc_url( $language['url'] ),
+				esc_attr( $language['code'] ),
+				esc_html( $language['native_name'] )
+			);
+		}
+	}
 
 	return substr_replace( $block_content, $items, $close, 0 );
 }
 add_filter( 'render_block_core/navigation', 'goldor_nav_service_links', 10, 2 );
+
+/**
+ * WPML's languages with the current page's URL in each (or that language's
+ * home page where the entry has no translation); empty without WPML or with
+ * a single language.
+ */
+function goldor_languages() {
+	$languages = apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0, 'orderby' => 'code', 'order' => 'asc' ) );
+	return is_array( $languages ) && count( $languages ) > 1 ? $languages : array();
+}
 
 /**
  * The service bar can be switched off under Settings → Reading; it is on
