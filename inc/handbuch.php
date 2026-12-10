@@ -53,6 +53,7 @@ function goldor_handbuch_dashboard_widget() {
 				'beitraege'  => 'Beiträge schreiben',
 				'muster'     => 'Musterbeitrag',
 				'bilder'     => 'Bilder',
+				'bildgroessen' => 'Bildgrössen',
 				'rubriken'   => 'Rubriken',
 				'werbung'    => 'Werbung',
 			);
@@ -102,7 +103,7 @@ function goldor_handbuch_sections() {
 				' . goldor_handbuch_where( 'Im Beitrag, Seitenleiste, Box „_Top-Story“.' ) . '
 				<p class="gd-hb__now">Heute: ' . $top_now . '</p>
 				<h3>Spalte neben der Top-Story</h3>
-				<p>Wählt <strong>Beiträge</strong>, um drei News oder Fachartikel selbst zu setzen (leere Plätze zeigen automatisch die neuesten News), oder <strong>Werbung</strong>, damit eine Halfpage-Anzeige die drei Beiträge ersetzt. Läuft keine Halfpage, erscheinen wieder die Beiträge.</p>
+				<p>Wählt <strong>Beiträge</strong>, um drei News oder Fachartikel selbst zu setzen (leere Plätze zeigen automatisch die neuesten News), oder <strong>Werbung</strong>, damit eine Halfpage-Anzeige die drei Beiträge ersetzt. Läuft keine Halfpage, erscheinen wieder die Beiträge. Den dritten Beitrag allein ersetzt eine Anzeige vom Typ „Spalte Top-Story: anstelle des 3. Beitrags“, solange sie läuft.</p>
 				' . goldor_handbuch_where( 'Menü ' . $home_a . ' → „Rechte Spalte neben der Top-Story“.' ) . '
 				<h3>Von der Redaktion empfohlen</h3>
 				<p>Ganz unten drei Beiträge eurer Wahl, auch ältere, per Ziehen geordnet. Ohne Auswahl erscheint der Bereich nicht. Jede Empfehlung wird zusätzlich in der Übersicht <a href="' . esc_url( $picks_url ) . '" target="_blank" rel="noopener">„Alle Empfehlungen“</a> gesammelt, die neueste zuerst.</p>
@@ -167,12 +168,89 @@ function goldor_handbuch_sections() {
 				<h3>Freigestellte Produktbilder</h3>
 				<p>Enthält der Dateiname <strong>„freigestellt“</strong> oder <strong>„freisteller“</strong>, zeigen die Karten das Bild ganz auf Weiss mit Luft rundherum, statt es auf das Kartenformat zuzuschneiden. Lieferanten-Logos werden immer so gezeigt.</p>
 				<h3>Gute Grössen</h3>
-				<ul>
-					<li>Titelbild für die volle Breite: mindestens 1600&nbsp;px breit, besser 2400&nbsp;px, Querformat.</li>
-					<li>Porträts für Personen: Hochformat 3:4, sie werden so gezeigt.</li>
-					<li>Alternativtext ausfüllen: Er beschreibt das Bild für Screenreader und Suchmaschinen.</li>
-				</ul>
+				<p>Welches Bild wo in welchem Format erscheint und wie gross es sein soll, steht im nächsten Kapitel, <a href="#bildgroessen">Bildgrössen</a>. Den <strong>Alternativtext</strong> immer ausfüllen: Er beschreibt das Bild für Screenreader und Suchmaschinen.</p>
 				<p class="gd-hb__note">Die Website hat einen dunklen Modus, den Leserinnen und Leser einschalten können. Bilder mit weissem Hintergrund wirken dort hell. Das ist gewollt, Freisteller brauchen nichts Besonderes.</p>',
+		),
+		array(
+			'id'    => 'bildgroessen',
+			'title' => 'Bildgrössen',
+			'body'  => '
+				<p>Das Theme schneidet die meisten Bilder auf ein festes Format zu. Wer das Format kennt, bestimmt selbst, was sichtbar bleibt. Die Grössen unten sind <strong>Mindestwerte für scharfe Bilder</strong>, auch auf hochauflösenden Bildschirmen (Retina, Handys). WordPress erzeugt aus jedem Upload selbst die kleineren Versionen, ein grosses Bild schadet also nicht.</p>
+
+				<h3>Auf einen Blick</h3>
+				<table class="gd-hb__table">
+					<thead>
+						<tr><th scope="col">Wo</th><th scope="col">Format</th><th scope="col">Mindestens</th><th scope="col">Ideal</th></tr>
+					</thead>
+					<tbody>
+						<tr><th scope="row">Titelbild randlos (volle Breite)</th><td>Querformat, Zuschnitt 9:4, auf Handys 3:2</td><td>1600 × 1067&nbsp;px</td><td>2400 × 1600&nbsp;px</td></tr>
+						<tr><th scope="row">Titelbild in Textbreite</th><td>beliebig, wird ganz gezeigt</td><td>1360&nbsp;px breit</td><td>1600&nbsp;px breit</td></tr>
+						<tr><th scope="row">Top-Story auf der Startseite</th><td>Zuschnitt 16:10, auf Handys 4:3</td><td>1800 × 1125&nbsp;px</td><td>2400 × 1600&nbsp;px</td></tr>
+						<tr><th scope="row">Karten (News, Fachartikel, Marktplatz, Übersichten)</th><td>Zuschnitt 4:3</td><td>1200 × 900&nbsp;px</td><td>1600 × 1200&nbsp;px</td></tr>
+						<tr><th scope="row">Porträt (Personen)</th><td>Zuschnitt 3:4, Hochformat</td><td>900 × 1200&nbsp;px</td><td>1200 × 1600&nbsp;px</td></tr>
+						<tr><th scope="row">Autorenbild</th><td>quadratisch 1:1</td><td>400 × 400&nbsp;px</td><td>800 × 800&nbsp;px</td></tr>
+						<tr><th scope="row">Magazin-Cover</th><td>Hochformat 3:4</td><td>840 × 1120&nbsp;px</td><td>1200 × 1600&nbsp;px</td></tr>
+						<tr><th scope="row">Logo (Lieferant, Stelleninserat)</th><td>beliebig, wird ganz gezeigt</td><td>600&nbsp;px breit</td><td>1200&nbsp;px breit</td></tr>
+						<tr><th scope="row">Bild im Text</th><td>beliebig, füllt die Textspalte (680&nbsp;px)</td><td>1360&nbsp;px breit</td><td>1600&nbsp;px breit</td></tr>
+						<tr><th scope="row">Galerie als Slider</th><td>Zuschnitt 3:2</td><td>1360 × 907&nbsp;px</td><td>1800 × 1200&nbsp;px</td></tr>
+						<tr><th scope="row">Seitenhintergrund</th><td>Querformat 16:9</td><td>1920 × 1080&nbsp;px</td><td>2560 × 1440&nbsp;px</td></tr>
+					</tbody>
+				</table>
+				<p class="gd-hb__note">„Zuschnitt“ heisst: Das Bild füllt den Rahmen, was über den Rand ragt, wird abgeschnitten. Bilder mit genau diesem Seitenverhältnis erscheinen vollständig.</p>
+
+				<h3>Titelbild und Top-Story</h3>
+				<p>Das Titelbild eines Beitrags dient auch als Top-Story und als Karte. Es erscheint also in drei Formaten: 9:4 über dem Beitrag, 16:10 auf der Startseite, 4:3 in den Karten. Das Wichtige gehört deshalb in die <strong>Bildmitte</strong>, mit etwas Luft oben und unten; Text im Bild und Köpfe am Rand werden leicht abgeschnitten.</p>
+				<ul>
+					<li><strong>Randlos</strong> erscheint ein Bild nur, wenn es mindestens <strong>1600&nbsp;px breit</strong> und deutlich quer ist (mindestens 1,4-mal so breit wie hoch, z.&nbsp;B. 3:2 oder 16:9). Sonst steht es ganz und in Textbreite, siehe <a href="#bilder">Bilder</a>.</li>
+					<li>Bei randlosen Bildern wählt <strong>Bildausschnitt</strong> (Oben / Mitte / Unten), welcher Teil beim 9:4-Zuschnitt bleibt.</li>
+					<li>Hochformate eignen sich nicht als Top-Story: Im 16:10-Rahmen bleibt nur ein schmaler Streifen aus der Mitte.</li>
+				</ul>
+
+				<h3>Porträts, Autorenbilder, Cover</h3>
+				<ul>
+					<li><strong>Personen:</strong> im Hochformat 3:4 fotografieren oder zuschneiden, Kopf im oberen Drittel. Querformat-Porträts verlieren links und rechts viel.</li>
+					<li><strong>Autorenbild:</strong> quadratisch, Gesicht mittig. Es erscheint in der Autorenbox, in der Übersicht und auf der Profilseite.</li>
+					<li><strong>Magazin-Cover:</strong> die Titelseite als Bild. Das Heftformat A4 (210 × 297) ist etwas höher als 3:4; oben und unten fallen je etwa 3&nbsp;% weg, deshalb nichts Wichtiges an den Rand.</li>
+				</ul>
+
+				<h3>Logos und freigestellte Bilder</h3>
+				<p>Logos von Lieferanten und Stelleninseraten zeigt das Theme immer ganz, auf Weiss und mit Rand, ebenso Produktbilder mit „freigestellt“ oder „freisteller“ im Dateinamen. Hier gilt kein Format; wichtig sind genug Pixel und wenig leerer Rand im Bild selbst, sonst wirkt das Logo klein.</p>
+				<ul>
+					<li>Als <strong>PNG</strong> mit transparentem oder weissem Hintergrund, nicht als JPEG (unscharfe Kanten um Schrift).</li>
+					<li>Den Rand um das Logo vor dem Hochladen knapp abschneiden.</li>
+				</ul>
+
+				<h3>Marktplatz</h3>
+				<p>Anzeigen im Marktplatz erscheinen als Kacheln im Format 4:3. Fotos von Werkzeug, Ladeneinrichtung oder Geschäftsräumen am besten im Querformat 4:3 aufnehmen, das Objekt mittig. Ein Firmenlogo als einziges Bild wird beschnitten; besser ein Foto verwenden oder das Logo mit „freigestellt“ im Dateinamen hochladen.</p>
+
+				<h3>Seitenhintergrund</h3>
+				<p>Das Bild unter ' . $reading . ' → <strong>Seitenhintergrund</strong> füllt den ganzen Bildschirm, sichtbar sind aber nur die Streifen links und rechts der Seite, auf breiten Bildschirmen. Die Mitte bleibt verdeckt: Das Motiv sollte also an den Rändern wirken, etwa eine ruhige Textur oder ein Muster. Querformat 16:9, als JPEG höchstens etwa 400&nbsp;KB, weil es auf jeder Seite geladen wird.</p>
+
+				<h3>Werbung</h3>
+				<p>Werbemittel haben feste Pixelmasse, je nach Platz. Am schärfsten wird es in <strong>doppelter Grösse</strong> mit gleichem Seitenverhältnis. Stimmt das Verhältnis nicht, warnt das Bildfeld der Anzeige. Alle Plätze mit Schema stehen unter ' . $ads_guide . '.</p>
+				<table class="gd-hb__table">
+					<thead>
+						<tr><th scope="col">Typ</th><th scope="col">Format</th><th scope="col">Doppelt (empfohlen)</th></tr>
+					</thead>
+					<tbody>
+						<tr><th scope="row">Billboard</th><td>970 × 250&nbsp;px</td><td>1940 × 500&nbsp;px</td></tr>
+						<tr><th scope="row">Halfpage</th><td>300 × 600&nbsp;px</td><td>600 × 1200&nbsp;px</td></tr>
+						<tr><th scope="row">Medium Rectangle (alle Plätze), Mobil-Bild</th><td>300 × 250&nbsp;px</td><td>600 × 500&nbsp;px</td></tr>
+						<tr><th scope="row">Leaderboard</th><td>728 × 90&nbsp;px</td><td>1456 × 180&nbsp;px</td></tr>
+						<tr><th scope="row">Skyscraper</th><td>160 × 600&nbsp;px</td><td>320 × 1200&nbsp;px</td></tr>
+					</tbody>
+				</table>
+				<p>Werbemittel als JPEG, höchstens etwa <strong>60&nbsp;KB</strong>, damit die Startseite schnell bleibt. Animierte GIFs werden nicht verkleinert und sind oft sehr gross, besser vermeiden.</p>
+
+				<h3>Dateigrösse und Dateiformat</h3>
+				<ul>
+					<li><strong>Fotos als JPEG</strong>, Qualität etwa 80&nbsp;%, Farbraum sRGB. Ein Foto mit 2400&nbsp;px Breite liegt so bei 300 bis 600&nbsp;KB.</li>
+					<li><strong>Grafiken und Logos als PNG.</strong> WebP geht ebenfalls.</li>
+					<li><strong>Nicht grösser als 2560&nbsp;px</strong> auf der längeren Seite: Grössere Bilder verkleinert WordPress beim Hochladen ohnehin. Kamera-Originale (oft 6000&nbsp;px und 10&nbsp;MB und mehr) also vorher verkleinern; das spart Speicher und Wartezeit, auch wenn der Upload bis 64&nbsp;MB erlaubt.</li>
+					<li><strong>Keine Druckdaten</strong> (CMYK, TIFF, PDF): Sie werden falsch farbig oder gar nicht angezeigt.</li>
+					<li><strong>Dateinamen</strong> sprechend und ohne Umlaute, z.&nbsp;B. <code>goldschmiede-zuerich-werkstatt.jpg</code>. Für Freisteller „freigestellt“ in den Namen.</li>
+				</ul>
+				<p class="gd-hb__note">Zu kleine Bilder werden nicht hochskaliert, sondern kleiner oder unscharf gezeigt. Lieber ein Bild in Textbreite als ein unscharfes randloses.</p>',
 		),
 		array(
 			'id'    => 'rubriken',
@@ -308,6 +386,11 @@ function goldor_handbuch_css() {
 .gd-hb__now a { font-weight:500; }
 .gd-hb__actions { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin:16px 0 10px !important; }
 .gd-hb__actions .button-link { color:var(--magenta); }
+.gd-hb__table { width:100%; margin:6px 0 16px; border-collapse:collapse; font-size:.875rem; line-height:1.45; }
+.gd-hb__table th, .gd-hb__table td { padding:8px 10px 8px 0; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+.gd-hb__table thead th { border-bottom:2px solid var(--ink); font-size:.8125rem; font-weight:600; color:var(--muted); }
+.gd-hb__table tbody th { font-weight:600; }
+.gd-hb__table td { font-variant-numeric:tabular-nums; }
 .gd-hb__note { padding-left:12px; border-left:2px solid var(--line); color:var(--muted); font-size:.9rem !important; }
 @media (max-width:900px) { .gd-hb__layout { grid-template-columns:minmax(0,1fr); gap:24px; } .gd-hb__toc { position:static; } .gd-hb__toc ol { display:flex; flex-wrap:wrap; gap:0 18px; border:0; } .gd-hb__toc li { border:0; } .gd-hb__toc a { padding:6px 0; } }
 CSS;

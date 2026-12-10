@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "goldor/phone-link",
+	"title": "Telefon-Link",
+	"category": "goldor",
+	"icon": "phone",
+	"description": "Header icon that calls Gold'Or. Sits beside the dark-mode switch.",
+	"textdomain": "goldor",
+	"attributes": {
+		"number": { "type": "string", "default": "+41417683300" }
+	},
+	"editorScript": "goldor-block-phone-link-edit",
+	"render": "file:./render.php",
+	"supports": { "html": false }
+}

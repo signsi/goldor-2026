@@ -163,7 +163,16 @@ $section_link_label = $link_label ? $link_label : __( 'Alle Einträge', 'goldor'
 						: array( $columns[1] => goldor_listing_kind( get_the_ID() ) );
 					?>
 					<tr>
-						<th scope="row" class="listing-table__title"><a href="<?php echo esc_url( get_permalink() ); ?>"><?php the_title(); ?></a></th>
+						<th scope="row" class="listing-table__title">
+							<a href="<?php echo esc_url( get_permalink() ); ?>"><?php the_title(); ?></a>
+							<?php
+							// Offers and Gesuche share the jobs table; a Gesuch says so.
+							$gesuch = $is_job ? goldor_job_request_term( get_the_ID() ) : null;
+							if ( $gesuch ) :
+								?>
+								<span class="listing-table__tag"><?php echo esc_html( $gesuch->name ); ?></span>
+							<?php endif; ?>
+						</th>
 						<?php foreach ( $cells as $column => $value ) : ?>
 							<td data-label="<?php echo esc_attr( $column ); ?>"<?php echo $value ? '' : ' class="is-empty"'; ?>><?php echo esc_html( $value ? $value : '–' ); ?></td>
 						<?php endforeach; ?>

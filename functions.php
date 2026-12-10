@@ -245,6 +245,81 @@ function goldor_site_logo_fallback( $block_content, $block ) {
 add_filter( 'render_block_core/site-logo', 'goldor_site_logo_fallback', 10, 2 );
 
 /**
+ * The main navigation shows the classic menu at the "primary" location, the
+ * one the editors maintain under Design → Menüs and that WPML assigns per
+ * language (Goldor_Menu, Goldor_Menu_FR).
+ *
+ * Without this, core falls back to the newest wp_navigation post: a copy made
+ * once from the classic menu, which later edits under Design → Menüs never
+ * reach. With WPML that copy is made separately for each language, so the
+ * French header showed a frozen snapshot. The menu's blocks are built here as
+ * the navigation renders; a navigation with its own "ref" or with blocks of
+ * its own is left alone, and without a primary menu core's fallback applies.
+ */
+function goldor_main_nav_from_classic_menu( $parsed_block ) {
+	if ( 'core/navigation' !== $parsed_block['blockName']
+		|| ! empty( $parsed_block['attrs']['ref'] )
+		|| ! empty( $parsed_block['innerBlocks'] )
+		|| false === strpos( $parsed_block['attrs']['className'] ?? '', 'main-navigation' ) ) {
+		return $parsed_block;
+	}
+
+	$locations = get_nav_menu_locations();
+	$items     = empty( $locations['primary'] ) ? array() : wp_get_nav_menu_items( $locations['primary'], array( 'update_post_term_cache' => false ) );
+	if ( empty( $items ) ) {
+		return $parsed_block;
+	}
+
+	$by_parent = array();
+	foreach ( $items as $item ) {
+		$by_parent[ (int) $item->menu_item_parent ][] = $item;
+	}
+	$blocks = goldor_menu_items_to_blocks( 0, $by_parent );
+	if ( $blocks ) {
+		$parsed_block['innerBlocks']  = $blocks;
+		$parsed_block['innerContent'] = array_fill( 0, count( $blocks ), null );
+	}
+	return $parsed_block;
+}
+add_filter( 'render_block_data', 'goldor_main_nav_from_classic_menu' );
+
+/**
+ * Navigation blocks for the menu items under one parent: an item with
+ * children becomes a submenu. Items whose page is not published are already
+ * dropped by wp_get_nav_menu_items().
+ *
+ * @param int                  $parent    Menu item ID, 0 for the top level.
+ * @param array<int, WP_Post[]> $by_parent Menu items grouped by parent ID.
+ * @return array[] Parsed blocks.
+ */
+function goldor_menu_items_to_blocks( $parent, $by_parent ) {
+	$blocks = array();
+	foreach ( $by_parent[ $parent ] ?? array() as $item ) {
+		$children = goldor_menu_items_to_blocks( (int) $item->ID, $by_parent );
+		$blocks[] = array(
+			'blockName'    => $children ? 'core/navigation-submenu' : 'core/navigation-link',
+			'attrs'        => array_filter(
+				array(
+					'label'         => $item->title,
+					'url'           => $item->url,
+					'id'            => 'custom' === $item->object ? null : (int) $item->object_id,
+					'kind'          => str_replace( '_', '-', $item->type ),
+					'type'          => $item->object,
+					'title'         => $item->attr_title,
+					'rel'           => $item->xfn,
+					'opensInNewTab' => '_blank' === $item->target,
+					'className'     => trim( implode( ' ', array_filter( (array) $item->classes ) ) ),
+				)
+			),
+			'innerBlocks'  => $children,
+			'innerHTML'    => '',
+			'innerContent' => array_fill( 0, count( $children ), null ),
+		);
+	}
+	return $blocks;
+}
+
+/**
  * Menu items imported from the old classic menu carry internal notes in their
  * description field ("Holds our Magazin data"). Core prints them as hidden
  * spans that still reach screen readers and search snippets, so they go.
@@ -475,8 +550,8 @@ function goldor_filter_orderby( $query ) {
 	if ( $query->is_post_type_archive( 'lieferant' ) ) {
 		$query->set( 'posts_per_page', 16 );
 	}
-	// Job tiles sit three (or two) to a row, so 18 fills every row.
-	if ( $query->is_post_type_archive( 'job' ) || $query->is_tax( 'job-kategorie' ) ) {
+	// Job and Marktplatz tiles sit three (or two) to a row, so 18 fills every row.
+	if ( $query->is_post_type_archive( array( 'job', 'kleinanzeige' ) ) || $query->is_tax( array( 'job-kategorie', 'kleinanzeige-kategorie' ) ) ) {
 		$query->set( 'posts_per_page', 18 );
 	}
 }

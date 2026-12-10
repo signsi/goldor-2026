@@ -1,7 +1,8 @@
 <?php
 /**
  * The homepage parts the editors set themselves: the column beside the top
- * story (three posts of their choice or one Halfpage ad) and the three posts
+ * story (three posts of their choice or one Halfpage ad; a Medium Rectangle
+ * ad can take the third post's place) and the three posts
  * for "Von der Redaktion empfohlen" at the bottom. Editors can't reach the Site Editor, and
  * ACF's free version has no options pages, so the settings live on a single
  * hidden post with its own menu entry.
@@ -195,6 +196,33 @@ function goldor_home_column_shows_ad() {
 	$ad = goldor_block_get_active_ad( 'Halfpage' );
 	return $ad && ! empty( $ad['image'] );
 }
+
+/**
+ * True when a "MediumRectangle Spalte" ad runs and takes the third post's
+ * place in the column. It needs no switch under Startseite: booking the ad
+ * with its run dates is enough. A Halfpage filling the whole column wins.
+ */
+function goldor_home_column_has_rectangle() {
+	if ( goldor_home_column_shows_ad() ) {
+		return false;
+	}
+	$ad = goldor_block_get_active_ad( 'MediumRectangle Spalte' );
+	return $ad && ! empty( $ad['image'] );
+}
+
+/**
+ * Under "Beitrag 3", say whether an ad takes its place right now.
+ */
+function goldor_home_slot3_hint( $field ) {
+	$ad = goldor_block_get_active_ad( 'MediumRectangle Spalte' );
+	if ( $ad && ! empty( $ad['image'] ) ) {
+		$field['instructions'] .= sprintf( ' Zurzeit läuft die Anzeige „%s“ und ersetzt diesen Beitrag.', $ad['title'] );
+	} else {
+		$field['instructions'] .= ' Eine Anzeige vom Typ „Spalte Top-Story: anstelle des 3. Beitrags“ ersetzt ihn, solange sie läuft.';
+	}
+	return $field;
+}
+add_filter( 'acf/prepare_field/key=field_goldor_spalte_beitrag_3', 'goldor_home_slot3_hint' );
 
 /**
  * The column's posts in slot order. A chosen post stays in its slot unless it
