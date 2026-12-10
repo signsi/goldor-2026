@@ -1,7 +1,8 @@
 <?php
 /**
  * The column beside the top story: what the editors set under Startseite (see
- * inc/startseite.php), either a Halfpage ad or a card and two list rows.
+ * inc/startseite.php), either a Halfpage ad or a card and two list rows; a
+ * running Medium Rectangle for the column replaces the second of those rows.
  *
  * @package goldor
  */
@@ -20,7 +21,9 @@ if ( goldor_home_column_shows_ad() ) {
 	return;
 }
 
-$posts = goldor_home_column_posts();
+// A running "Spalte Top-Story" rectangle takes the third post's place.
+$rectangle = goldor_home_column_has_rectangle();
+$posts     = goldor_home_column_posts( $rectangle ? 2 : 3 );
 if ( ! $posts ) {
 	return;
 }
@@ -56,4 +59,15 @@ $lead = array_shift( $posts );
 			<a href="<?php echo esc_url( '/news/' ); ?>" class="list-more"><?php esc_html_e( 'Alle News', 'goldor' ); ?></a>
 		</div>
 	<?php endif; ?>
+
+	<?php
+	if ( $rectangle ) {
+		echo render_block( // phpcs:ignore WordPress.Security.EscapeOutput
+			array(
+				'blockName' => 'goldor/ad-slot',
+				'attrs'     => array( 'type' => 'MediumRectangle Spalte' ),
+			)
+		);
+	}
+	?>
 </div>

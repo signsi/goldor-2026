@@ -968,6 +968,28 @@ function goldor_listing_text( $post_id ) {
 }
 
 /**
+ * The "Stellengesuch" category of a job that is a Gesuch rather than an
+ * offer, in the page's language (FR: "Demande d'emploi"); null for offers.
+ */
+function goldor_job_request_term( $post_id ) {
+	global $wpdb;
+	$default = apply_filters( 'wpml_default_language', null );
+	foreach ( (array) goldor_post_terms( $post_id ) as $term ) {
+		if ( ! $term instanceof WP_Term ) {
+			continue;
+		}
+		// The German original of the term (itself without WPML), read by ID
+		// so WPML's language filter on term queries does not hide it.
+		$original = $default ? (int) apply_filters( 'wpml_object_id', $term->term_id, 'job-kategorie', true, $default ) : $term->term_id;
+		$slug     = $wpdb->get_var( $wpdb->prepare( "SELECT slug FROM {$wpdb->terms} WHERE term_id = %d", $original ) );
+		if ( 'stellengesuch' === $slug ) {
+			return $term;
+		}
+	}
+	return null;
+}
+
+/**
  * Where a job is. The `ort` field wins; imported ads have none, so the place
  * is read from the title ("… in Horgen gesucht") or a place with its canton
  * in the text ("à Baar (ZG)"). Empty when neither is certain.

@@ -23,18 +23,44 @@ function goldor_ad_formats() {
 		'Leaderboard'                    => array( 'class' => 'leaderboard', 'width' => 728, 'height' => 90 ),
 		'Billboard'                      => array( 'class' => 'billboard', 'width' => 970, 'height' => 250 ),
 		'Halfpage'                       => array( 'class' => 'halfpage', 'width' => 300, 'height' => 600 ),
+		'MediumRectangle Spalte'         => array( 'class' => 'ad-column', 'width' => 300, 'height' => 250 ),
 		'MediumRectangle News'           => array( 'class' => 'ad-news', 'width' => 300, 'height' => 250 ),
 		'MediumRectangle Stellengesuche' => array( 'class' => 'ad-stellen', 'width' => 300, 'height' => 250 ),
 	);
 }
 
 /**
- * The Typ field itself lives in the database; the newer placements ship with
- * the theme instead.
+ * Each placement named by where it appears, format in brackets. The stored
+ * values (the keys) stay as they are: running ads and the templates use them.
+ * Ordered from the top of the homepage down.
+ */
+function goldor_ad_type_labels() {
+	return array(
+		'Halfpage'                       => 'Startseite · Spalte Top-Story: ganze Spalte (Halfpage 300×600)',
+		'MediumRectangle Spalte'         => 'Startseite · Spalte Top-Story: anstelle des 3. Beitrags (Medium Rectangle 300×250)',
+		'Billboard'                      => 'Startseite · Band nach den News (Billboard 970×250)',
+		'MediumRectangle News'           => 'Startseite · Spalte zwischen Jobs und Marktplatz (Medium Rectangle 300×250)',
+		'Leaderboard'                    => 'Startseite · Band nach Jobs und Marktplatz (Leaderboard 728×90)',
+		'Skyscraper'                     => 'Alle Seiten · rechts neben der Seite (Skyscraper 160×600)',
+		'MediumRectangle Stellengesuche' => 'Nicht platziert · früher Stellengesuche (Medium Rectangle 300×250)',
+	);
+}
+
+/**
+ * The placement's name as the editors see it, for the ad list and notices.
+ */
+function goldor_ad_type_label( $type ) {
+	$labels = goldor_ad_type_labels();
+	return isset( $labels[ $type ] ) ? $labels[ $type ] : $type;
+}
+
+/**
+ * The Typ field itself lives in the database; its choices come from the
+ * theme, so the newer placements and the names above ship with it. A value
+ * the theme does not know stays selectable.
  */
 function goldor_ad_type_choices( $field ) {
-	$field['choices']['Billboard'] = 'Billboard (970 x 250/JPEG/60KB)';
-	$field['choices']['Halfpage']  = 'Halfpage (300 x 600/JPEG/60KB)';
+	$field['choices'] = goldor_ad_type_labels() + (array) $field['choices'];
 	return $field;
 }
 add_filter( 'acf/load_field/key=field_58627ee4c932c', 'goldor_ad_type_choices' );
@@ -269,7 +295,8 @@ add_action(
 				break;
 
 			case 'goldor_ad_type':
-				echo esc_html( get_post_meta( $post_id, 'Typ', true ) ?: '–' );
+				$type = get_post_meta( $post_id, 'Typ', true );
+				echo esc_html( $type ? goldor_ad_type_label( $type ) : '–' );
 				if ( goldor_ad_format_mismatch( $post_id ) || goldor_ad_format_mismatch( $post_id, 'werbemittel_mobil' ) ) {
 					echo '<br><span style="color:#b32d2e">⚠ Bildformat passt nicht</span>';
 				}

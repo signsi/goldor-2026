@@ -81,9 +81,12 @@ function goldor_ad_guide_page() {
 					<?php goldor_ad_guide_section( 'Top-Story' ); ?>
 					<?php
 					if ( $column_ad ) {
-						goldor_ad_guide_slot( 'Halfpage', 'Halfpage', 'is-tall' );
+						goldor_ad_guide_slot( 'Halfpage', 'Spalte Top-Story: Halfpage', 'is-tall' );
 					} else {
-						goldor_ad_guide_section( 'Spalte: News (oder Halfpage)', 'is-tall' );
+						echo '<div class="gd-guide__stack">';
+						goldor_ad_guide_section( 'Spalte Top-Story: Beiträge 1 und 2 (oder Halfpage)' );
+						goldor_ad_guide_slot( 'MediumRectangle Spalte', 'Spalte Top-Story: anstelle Beitrag 3' );
+						echo '</div>';
 					}
 					?>
 				</div>
@@ -93,7 +96,7 @@ function goldor_ad_guide_page() {
 				<?php goldor_ad_guide_section( 'Abo-Band', 'is-deep' ); ?>
 				<div class="gd-guide__row gd-guide__row--three">
 					<?php goldor_ad_guide_section( 'Jobs' ); ?>
-					<?php goldor_ad_guide_slot( 'MediumRectangle News', 'Medium Rectangle' ); ?>
+					<?php goldor_ad_guide_slot( 'MediumRectangle News', 'Zwischen Jobs und Marktplatz' ); ?>
 					<?php goldor_ad_guide_section( 'Marktplatz' ); ?>
 				</div>
 				<?php goldor_ad_guide_slot( 'Leaderboard', 'Leaderboard' ); ?>
@@ -119,6 +122,10 @@ function goldor_ad_guide_page() {
 					<dd>Ersetzt die drei Beiträge rechts neben der Top-Story – nur, wenn unter <a href="<?php echo esc_url( $home_url ); ?>">Startseite</a> „Werbung“ gewählt ist und eine Halfpage läuft. Sonst bleiben die Beiträge.</dd>
 				</div>
 				<div>
+					<dt>Spalte Top-Story: anstelle Beitrag 3</dt>
+					<dd>Medium Rectangle 300×250 unten in der Spalte rechts neben der Top-Story. Ersetzt den dritten Beitrag, solange die Anzeige läuft; unter Startseite muss dafür nichts umgestellt werden. Läuft eine Halfpage, hat sie Vorrang.</dd>
+				</div>
+				<div>
 					<dt>Leerer Platz</dt>
 					<dd>Läuft auf einem Platz nichts, entfällt die Sektion. Es bleibt keine Lücke. Neben Jobs und Marktplatz teilen sich die zwei Listen dann die Breite.</dd>
 				</div>
@@ -130,7 +137,7 @@ function goldor_ad_guide_page() {
 				<h2>Eine Anzeige schalten</h2>
 				<ol>
 					<li><a href="<?php echo esc_url( $new_url ); ?>">Neue Werbung erstellen</a> und einen Titel vergeben, z.&nbsp;B. Kunde und Kampagne. Er erscheint nur hier im Backend.</li>
-					<li><strong>Typ</strong> wählen: Er bestimmt den Platz (siehe Schema).</li>
+					<li><strong>Typ</strong> wählen: Er bestimmt den Platz, der Name sagt wo (siehe Schema).</li>
 					<li><strong>Werbemittel</strong> hochladen, im Format des Platzes. Doppelte Grösse (z.&nbsp;B. 1940×500 für das Billboard) wird auf hochauflösenden Bildschirmen schärfer. Stimmt das Seitenverhältnis nicht, warnt das Feld.</li>
 					<li><strong>URL</strong> eintragen: Dorthin führt ein Klick. Die Anzeige öffnet sich in einem neuen Fenster.</li>
 					<li><strong>Start</strong> und <strong>Ende</strong> setzen, wenn die Kampagne befristet ist. Ohne Start läuft sie sofort, ohne Ende, bis „Aktiv“ abgewählt wird.</li>
@@ -170,6 +177,7 @@ function goldor_ad_guide_css() {
 .gd-guide__row { display:grid; gap:10px; }
 .gd-guide__row--hero { grid-template-columns:2fr 1fr; }
 .gd-guide__row--three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.gd-guide__stack { display:grid; gap:10px; }
 .gd-guide__section, .gd-guide__slot { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:58px; padding:10px 12px; text-align:center; font-size:.95rem; }
 .gd-guide__section { background:var(--sand); color:var(--muted); }
 .gd-guide__section.is-tall, .gd-guide__slot.is-tall { min-height:126px; }

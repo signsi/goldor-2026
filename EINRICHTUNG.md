@@ -241,45 +241,37 @@ wp post update 705 $D/seite-impressum-fr.html --post_status=publish   # französ
 wp post update 17 --post_title='Alle Ausgaben'
 ```
 
+Kontaktseiten mit Telefon und E-Mail unter dem Formular (DE 13, FR 715):
+```bash
+D=wp-content/themes/goldor-2026/docs/einrichtung/inhalte
+wp post update 13  $D/seite-kontakt.html
+wp post update 715 $D/seite-kontakt-fr.html
+```
+Die Warnung „Das Seiten-Template ist ungültig“ ist harmlos, die Vorlage bleibt.
+
 ---
 
 ## 7. Hauptnavigation
 
-Der Header nutzt den Block „Navigation“ **ohne feste Verknüpfung** (`parts/header.html`). WordPress nimmt
-deshalb den zuletzt veröffentlichten Beitrag vom Typ `wp_navigation`. Gibt es keinen, erzeugt WordPress beim
-ersten Aufruf einen aus dem klassischen Menü „Goldor_Menu“.
+Der Header zeigt das **klassische Menü an der Position „primary“**, also das Menü unter *Design → Menüs*
+(`goldor_main_nav_from_classic_menu()` in `functions.php`). WPML ordnet pro Sprache das passende Menü zu:
+**Goldor_Menu** (DE) und **Goldor_Menu_FR** (FR). Änderungen dort erscheinen sofort im Header.
 
-Lokal war das `wp_navigation` **63220 „Goldor_Menu“** (angelegt 11.10.2024, kam also aus einer früheren
-Live-Kopie). Lokal wurden darin zwei Dinge korrigiert, die live noch falsch sind:
-- Der Eintrag zum Magazin-Archiv heisst **„Alle Ausgaben“**. Das gilt auch für den Eintrag 172 im
-  klassischen Menü.
-- Der Eintrag **„Anleitung & Tarife“** war in der Datenbank kaputt gespeichert und ist repariert.
+Früher nahm der Navigations-Block den neuesten Beitrag vom Typ `wp_navigation`. Das ist eine Kopie, die
+WordPress einmal aus dem klassischen Menü anlegt und danach nie mehr nachführt. Mit WPML entstand so auf
+Französisch eine eigene, eingefrorene Kopie (lokal 88264 „Goldor_Menu_FR“). Diese Beiträge werden nicht mehr
+gebraucht und können bleiben oder gelöscht werden.
 
-Die Struktur lokal:
+Struktur:
 - **Magazin:** News, Artikel, Aktuelle Ausgabe, Alle Ausgaben, Gold'Or bestellen
 - **Branche:** Kalender, Lieferanten, Links, Personen
 - **Jobs:** Stelleninserate, Anleitung & Tarife, Inserat aufgeben
 - **Marktplatz:** Anzeigen, Anleitung & Tarife, Anzeige aufgeben
 - **Kontakt**
 
-Gesichert als Block-Markup in `docs/einrichtung/inhalte/navigation-hauptmenue.html`. Die Domain ist entfernt,
-die Links sind relativ (`/news/`). Die Einträge verweisen auf Seiten-IDs der Live-Datenbank.
-
-Vorgehen:
-```bash
-wp post list --post_type=wp_navigation --post_status=any --fields=ID,post_title,post_date
-```
-- **Gibt es 63220 (oder einen gleichwertigen Eintrag):** Inhalt ersetzen:
-  ```bash
-  wp post update 63220 wp-content/themes/goldor-2026/docs/einrichtung/inhalte/navigation-hauptmenue.html
-  ```
-  Oder im Website-Editor unter *Navigation* die zwei Einträge von Hand korrigieren.
-- **Gibt es keinen:** Startseite einmal aufrufen. WordPress legt den Eintrag aus dem klassischen Menü an.
-  Danach wie oben ersetzen.
-- **Gibt es mehrere:** Der neueste gewinnt. Die überzähligen löschen oder in den Papierkorb legen.
-
-Die französische Navigation mit WPML prüfen: die Seite auf `/fr/` aufrufen und dieselben zwei Einträge
-kontrollieren.
+Einträge auf Seiten, die nicht veröffentlicht sind, lässt WordPress im Menü weg. Auf Französisch betrifft das
+lokal (Stand 10.12.2026) vier Entwürfe: *News* (729, ohne Inhalt), *Instructions & tarifs* (709 und 723) und
+*Passer une annonce* unter Emplois (711). Erst wenn sie veröffentlicht sind, erscheinen sie im Menü.
 
 Auf dem Handy hängt das Theme die drei Service-Links ans Ende des Menüs an
 (`goldor_nav_service_links()`). Das braucht keine Einstellung.

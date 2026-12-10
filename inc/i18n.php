@@ -60,6 +60,7 @@ function goldor_template_strings() {
 		'Stellen- und Kleinanzeigen' => __( 'Stellen- und Kleinanzeigen', 'goldor' ),
 		'Jobs' => __( 'Jobs', 'goldor' ),
 		'Alle offenen Stellen' => __( 'Alle offenen Stellen', 'goldor' ),
+		'Alle Stellen und Gesuche' => __( 'Alle Stellen und Gesuche', 'goldor' ),
 		'Inserat aufgeben' => __( 'Inserat aufgeben', 'goldor' ),
 		'Marktplatz' => __( 'Marktplatz', 'goldor' ),
 		'Zum Marktplatz' => __( 'Zum Marktplatz', 'goldor' ),

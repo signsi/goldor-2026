@@ -685,7 +685,8 @@ ul.taxonomy-filter-links li.is-active a {
 
 /* Dark-mode switch (goldor/theme-toggle): an icon button beside the account
    link. The moon offers the dark design, the sun takes it back. */
-.theme-toggle {
+.theme-toggle,
+.phone-link {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -701,12 +702,14 @@ ul.taxonomy-filter-links li.is-active a {
 	transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.phone-link:hover {
 	color: var(--gd-primary-dark);
 	background: var(--gd-sand);
 }
 
-.theme-toggle:focus-visible {
+.theme-toggle:focus-visible,
+.phone-link:focus-visible {
 	outline: 2px solid var(--gd-primary);
 	outline-offset: 2px;
 }
@@ -1631,6 +1634,16 @@ a.story-card__category {
 	text-decoration: none;
 }
 
+/* A Stellengesuch among the offers: a small label under its title. */
+.listing-table__tag {
+	display: block;
+	margin-top: 4px;
+	font-family: var(--gd-ui);
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--gd-primary-dark);
+}
+
 .listing-actions {
 	display: flex;
 	flex-wrap: wrap;
@@ -2022,6 +2035,7 @@ a.story-card__category {
 }
 
 .ad-slot.ad-news img.ad,
+.ad-slot.ad-column img.ad,
 .ad-slot.ad-stellen img.ad {
 	width: auto;
 	max-width: 100%;
@@ -3762,6 +3776,13 @@ ul.wp-block-post-template.entry-list {
 	padding-block: clamp(28px, 3.5vw, 44px) var(--gd-section-y);
 }
 
+/* Two plain bands in a row drop the second one's top padding (see
+   ".section + .section" above), which put the text right on the hairline.
+   The page body keeps its distance from it. */
+.section.section--page + .section.section--page-body {
+	padding-top: clamp(28px, 3.5vw, 44px);
+}
+
 /* A form page opens with an introduction, set like an article's dek. Text
    pages do not: their first paragraph is as often an imprint or legal text. */
 .page-content--form > p:first-child {
@@ -4575,7 +4596,8 @@ a.no-link {
 		color: var(--gd-ink);
 	}
 
-	.site-header .theme-toggle {
+	.site-header .theme-toggle,
+	.site-header .phone-link {
 		width: 44px;
 		height: 44px;
 	}
