@@ -157,7 +157,7 @@ function goldor_handbuch_sections() {
 			'title' => 'Bilder',
 			'body'  => '
 				<h3>Titelbild im Beitrag</h3>
-				<p>Das Feld <strong>Titelbild → Darstellung</strong> steht auf <strong>Automatisch</strong>: Ein grosses Querformat-Bild (ab 1600&nbsp;px Breite) läuft randlos über die ganze Seite, zugeschnitten auf ein Breitformat. Jedes andere Bild – Hochformat, quadratisch, kleiner – steht ganz und unbeschnitten in Textbreite. So wird nichts hochskaliert und kein Kopf abgeschnitten.</p>
+				<p>Das Feld <strong>Titelbild → Darstellung</strong> steht auf <strong>Automatisch</strong>: Ein grosses Querformat-Bild (ab 1600&nbsp;px Breite) läuft randlos über die ganze Seite, zugeschnitten auf ein Breitformat. Jedes andere Bild – Hochformat, quadratisch, kleiner – steht ganz und unbeschnitten in Textbreite. So wird nichts hochskaliert und kein Kopf abgeschnitten. Bei Stelleninseraten und Marktplatz-Anzeigen steht das Bild unter „Automatisch“ immer in Textbreite.</p>
 				<ul>
 					<li><strong>Volle Breite</strong> erzwingt randlos. Mit <strong>Bildausschnitt</strong> (Oben / Mitte / Unten) bestimmt ihr, welcher Teil beim Zuschnitt sichtbar bleibt.</li>
 					<li><strong>Textbreite</strong> zeigt das Bild immer ganz.</li>
@@ -166,7 +166,7 @@ function goldor_handbuch_sections() {
 				' . goldor_handbuch_where( 'Im Beitrag, Seitenleiste, Box „Titelbild“.' ) . '
 				<p>Ein Klick aufs Titelbild öffnet es gross. Die <strong>Beschriftung</strong> aus der Mediathek steht darunter.</p>
 				<h3>Freigestellte Produktbilder</h3>
-				<p>Enthält der Dateiname <strong>„freigestellt“</strong> oder <strong>„freisteller“</strong>, zeigen die Karten das Bild ganz auf Weiss mit Luft rundherum, statt es auf das Kartenformat zuzuschneiden. Lieferanten-Logos werden immer so gezeigt.</p>
+				<p>Enthält der Dateiname <strong>„freigestellt“</strong> oder <strong>„freisteller“</strong>, zeigen die Karten das Bild ganz auf Weiss mit Luft rundherum, statt es auf das Kartenformat zuzuschneiden. Bilder von Lieferanten, Stelleninseraten und Marktplatz-Anzeigen werden immer so gezeigt.</p>
 				<h3>Gute Grössen</h3>
 				<p>Welches Bild wo in welchem Format erscheint und wie gross es sein soll, steht im nächsten Kapitel, <a href="#bildgroessen">Bildgrössen</a>. Den <strong>Alternativtext</strong> immer ausfüllen: Er beschreibt das Bild für Screenreader und Suchmaschinen.</p>
 				<p class="gd-hb__note">Die Website hat einen dunklen Modus, den Leserinnen und Leser einschalten können. Bilder mit weissem Hintergrund wirken dort hell. Das ist gewollt, Freisteller brauchen nichts Besonderes.</p>',
