@@ -122,14 +122,13 @@ function goldor_scripts() {
 add_action( 'wp_enqueue_scripts', 'goldor_scripts' );
 
 /**
- * Whether the entry has images for assets/lightbox.js: a gallery (shortcode or
- * block), or an image linked to its file.
+ * Whether the entry has images for assets/lightbox.js: a [gallery] shortcode
+ * or any image in the text (gallery blocks included).
  */
 function goldor_has_lightbox_images( $post_id ) {
 	$content = (string) get_post_field( 'post_content', $post_id );
-	return has_shortcode( $content, 'gallery' )
-		|| has_block( 'core/gallery', $content )
-		|| preg_match( '/<a\s[^>]*href=["\'][^"\']+\.(?:jpe?g|png|gif|webp|avif)["\'][^>]*>\s*<img/i', $content );
+	// Every picture in the text opens large by default, linked or not.
+	return has_shortcode( $content, 'gallery' ) || false !== stripos( $content, '<img' );
 }
 
 /*

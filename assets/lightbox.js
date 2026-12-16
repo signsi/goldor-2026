@@ -1,7 +1,10 @@
 /**
  * Lightbox for images in an entry's text: every link from an image to an image
  * file opens it large in a dialog instead of leaving the page, and so does
- * every image of a gallery block, linked or not. The images of one gallery
+ * every image of a gallery block, linked or not, and every other picture of
+ * the text without a link (by default, no setting per image). Images that
+ * link elsewhere keep their link; small ones (under MIN_WIDTH px even at their
+ * largest) gain nothing from it and stay as they are. The images of one gallery
  * form a set to page through (buttons, arrow keys, swipe); the featured image
  * and the single linked images of the text form another. Without JavaScript the links still open the file.
  *
@@ -15,10 +18,31 @@
 
 	var CONTENT = '.entry-media, .entry-content-full, .wp-block-post-content';
 	var GALLERY = '.gallery, .wp-block-gallery';
+	var MIN_WIDTH = 400;
 
 	sliders();
 
-	// The largest file the image offers, for gallery images without a link.
+	// The width of the largest file the image offers.
+	function largestWidth( image ) {
+		var width = parseInt( image.getAttribute( 'width' ), 10 ) || image.naturalWidth || 0;
+		( image.getAttribute( 'srcset' ) || '' ).split( ',' ).forEach( function ( candidate ) {
+			var w = parseInt( candidate.trim().split( /\s+/ )[ 1 ], 10 );
+			if ( w > width ) {
+				width = w;
+			}
+		} );
+		return width;
+	}
+
+	// An image that opens large without a link of its own: keyboard and
+	// screen readers treat it as a button.
+	function asButton( image ) {
+		image.setAttribute( 'tabindex', '0' );
+		image.setAttribute( 'role', 'button' );
+		image.classList.add( 'is-zoomable' );
+	}
+
+	// The largest file the image offers, for images without a link.
 	function largest( image ) {
 		var best = image.currentSrc || image.src;
 		var width = 0;
@@ -42,8 +66,14 @@
 			}
 		} );
 		content.querySelectorAll( '.wp-block-gallery figure.wp-block-image > img' ).forEach( function ( image ) {
-			image.setAttribute( 'tabindex', '0' );
-			image.setAttribute( 'role', 'button' );
+			asButton( image );
+			links.push( { el: image, href: largest( image ) } );
+		} );
+		content.querySelectorAll( 'img' ).forEach( function ( image ) {
+			if ( image.closest( 'a[href], .wp-block-gallery, .lightbox' ) || largestWidth( image ) < MIN_WIDTH ) {
+				return;
+			}
+			asButton( image );
 			links.push( { el: image, href: largest( image ) } );
 		} );
 	} );

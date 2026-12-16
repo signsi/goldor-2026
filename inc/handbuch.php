@@ -139,7 +139,7 @@ function goldor_handbuch_sections() {
 				<h3>Galerien, Bilder im Text, Videos</h3>
 				<ul>
 					<li>Galeriebilder öffnen sich gross in einer Lightbox zum Durchblättern. Mit dem Galerie-Stil <strong>„Slider“</strong> läuft die Galerie als Bildfolge im Text.</li>
-					<li>Ein einzelnes Bild im Text öffnet gross, wenn sein Link auf <strong>„Mediendatei“</strong> steht. Es lässt sich dann zusammen mit dem Titelbild durchblättern.</li>
+					<li>Jedes Bild im Text öffnet mit einem Klick gross, ohne Einstellung pro Bild, und lässt sich zusammen mit dem Titelbild durchblättern. Das gilt für News, Fachartikel, Personen und alle anderen Inhalte. Ausnahmen: Ein Bild mit einem Link auf eine andere Seite führt weiterhin dorthin, und kleine Bilder (unter 400&nbsp;px) bleiben, wie sie sind.</li>
 					<li>YouTube- und Vimeo-Links füllen die Textbreite. YouTube setzt erst beim Abspielen Cookies.</li>
 				</ul>
 				<h3>Felder ohne Wirkung auf der Website</h3>
