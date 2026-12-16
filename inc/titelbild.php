@@ -107,6 +107,12 @@ function goldor_titelbild_mode( $post_id, $thumb_id = 0 ) {
 		return $choice;
 	}
 
+	// Jobs and Marktplatz Anzeigen keep their image on the reading measure
+	// unless the editor picks otherwise: a logo or a snapshot, not a cover photo.
+	if ( in_array( get_post_type( $post_id ), array( 'job', 'kleinanzeige' ), true ) ) {
+		return 'text';
+	}
+
 	return goldor_titelbild_suits_full_width( $thumb_id ) ? 'full' : 'text';
 }
 

@@ -467,8 +467,9 @@ function goldor_is_cutout_image( $attachment_id ) {
 function goldor_card_media_classes( $post_id ) {
 	$thumb_id = get_post_thumbnail_id( $post_id );
 	$classes  = 'story-card__media';
-	// A supplier's or job's image is its logo: shown whole, never cropped to the frame.
-	if ( $thumb_id && ( goldor_is_cutout_image( $thumb_id ) || in_array( get_post_type( $post_id ), array( 'lieferant', 'job' ), true ) ) ) {
+	// A supplier's, job's or Marktplatz Anzeige's image is often a logo: shown
+	// whole, never cropped to the frame, so job and Marktplatz tiles look alike.
+	if ( $thumb_id && ( goldor_is_cutout_image( $thumb_id ) || in_array( get_post_type( $post_id ), array( 'lieferant', 'job', 'kleinanzeige' ), true ) ) ) {
 		$classes .= ' is-cutout';
 	}
 	// An issue's image is its cover, so its frame keeps the cover's format.

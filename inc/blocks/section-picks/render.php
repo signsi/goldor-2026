@@ -1,8 +1,8 @@
 <?php
 /**
  * A homepage section: N posts of one type, as story cards, a compact date
- * list, a lead story beside a headline list, a table (Jobs) or small 4:3
- * tiles two to a row (Marktplatz), with an optional named-term taxonomy filter and an optional ad that takes
+ * list, a lead story beside a headline list, or a table (Jobs, Marktplatz),
+ * with an optional named-term taxonomy filter and an optional ad that takes
  * over the whole section when active (used for the "Stellengesuche" slot).
  *
  * @package goldor
@@ -96,9 +96,8 @@ $section_link_label = $link_label ? $link_label : __( 'Alle Einträge', 'goldor'
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'section-picks' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 	<?php
-	// Table and tiles close with their own links row, so their head carries none.
-	$has_actions = in_array( $layout, array( 'table', 'tiles' ), true );
-	echo goldor_render_section_head( $heading, $archive_link, ( $heading && ! $has_actions ) ? $section_link_label : '', $heading_style ); // phpcs:ignore WordPress.Security.EscapeOutput
+	// The table closes with its own links row, so its head carries none.
+	echo goldor_render_section_head( $heading, $archive_link, ( $heading && 'table' !== $layout ) ? $section_link_label : '', $heading_style ); // phpcs:ignore WordPress.Security.EscapeOutput
 	?>
 
 	<?php if ( 'lead-list' === $layout ) : ?>
@@ -184,22 +183,12 @@ $section_link_label = $link_label ? $link_label : __( 'Alle Einträge', 'goldor'
 				?>
 			</tbody>
 		</table>
-	<?php elseif ( 'tiles' === $layout ) : ?>
-		<div class="grid-container grid-container--tiles">
-			<?php
-			while ( $query->have_posts() ) :
-				$query->the_post();
-				echo goldor_render_story_card( // phpcs:ignore WordPress.Security.EscapeOutput
-					get_the_ID(),
-					array(
-						'variant'    => 'tile',
-						'image_size' => 'medium',
-						'excerpt'    => false,
-					)
-				);
-			endwhile;
-			?>
-		</div>
+		<p class="listing-actions">
+			<a href="<?php echo esc_url( $archive_link ); ?>" class="list-more"><?php echo esc_html( $section_link_label ); ?></a>
+			<?php if ( $action_label && $action_link ) : ?>
+				<a href="<?php echo esc_url( $action_link ); ?>" class="goldor-button goldor-button--secondary"><?php echo esc_html( $action_label ); ?></a>
+			<?php endif; ?>
+		</p>
 	<?php elseif ( 'list' === $layout ) : ?>
 		<ul class="entry-list">
 			<?php
@@ -238,14 +227,6 @@ $section_link_label = $link_label ? $link_label : __( 'Alle Einträge', 'goldor'
 			endwhile;
 			?>
 		</div>
-	<?php endif; ?>
-	<?php if ( $has_actions ) : ?>
-		<p class="listing-actions">
-			<a href="<?php echo esc_url( $archive_link ); ?>" class="list-more"><?php echo esc_html( $section_link_label ); ?></a>
-			<?php if ( $action_label && $action_link ) : ?>
-				<a href="<?php echo esc_url( $action_link ); ?>" class="goldor-button goldor-button--secondary"><?php echo esc_html( $action_label ); ?></a>
-			<?php endif; ?>
-		</p>
 	<?php endif; ?>
 	<?php wp_reset_postdata(); ?>
 </div>
