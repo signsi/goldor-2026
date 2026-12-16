@@ -1657,13 +1657,6 @@ a.story-card__category {
 	margin: 0;
 }
 
-/* Marktplatz on the homepage: the same tiles as the job and Marktplatz
-   archives, two to a row so they fit the column beside the jobs table. Stays
-   two-up on phones, where the wide grids drop to one. */
-.grid-container.grid-container--tiles {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 @container (max-width: 520px) {
 	.listing-table thead {
 		position: absolute;

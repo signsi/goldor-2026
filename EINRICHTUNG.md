@@ -431,7 +431,7 @@ PHP-Fehler: `wp eval 'echo ini_get("error_log");'` und das Log nach dem Durchkli
 
 Sichtprüfung im Browser:
 - **Startseite:** Top-Story mit Bild, rechte Spalte, News, „Aus dem Fachmagazin“ mit Reitern, Abo-Band mit
-  Cover der neuesten Ausgabe, Jobs-Tabelle, Marktplatz-Kacheln, Personen und Messen, „Von der Redaktion empfohlen“.
+  Cover der neuesten Ausgabe, Jobs- und Marktplatz-Tabelle, Personen und Messen, „Von der Redaktion empfohlen“.
 - **Header:** Logo in Magenta, Navigation mit „Alle Ausgaben“, Service-Leiste je nach Einstellung, Schrumpfen
   beim Scrollen.
 - **Artikel:** Lead über dem Bild, Brotkrumen, Autorenbox mit Bild, Galerie öffnet in der Lightbox,

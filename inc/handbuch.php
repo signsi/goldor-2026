@@ -111,7 +111,7 @@ function goldor_handbuch_sections() {
 				<h3>Was sich selbst füllt</h3>
 				<ul>
 					<li><strong>News</strong> und <strong>Aus dem Fachmagazin</strong>: die neuesten Beiträge; was oben schon steht, wird übersprungen. Die Reiter Jewellery, Watches, Stones und Trade führen zu den Kategorien.</li>
-					<li><strong>Jobs</strong>: die neuesten drei Inserate als Tabelle. <strong>Marktplatz</strong>: die neuesten vier Anzeigen als Kacheln, wie bei den Stelleninseraten.</li>
+					<li><strong>Jobs</strong> und <strong>Marktplatz</strong>: die neuesten drei Inserate als Liste. Die Unterseiten zeigen sie als Kacheln.</li>
 					<li><strong>Personen &amp; Messen</strong>: links der Personen-Beitrag mit Häkchen <strong>„auf der Homepage anzeigen“</strong> (sonst der neueste), rechts die nächsten vier Termine aus dem Kalender. Eine Messe, die gerade läuft, trägt „Läuft gerade“.</li>
 					<li><strong>Abo-Band</strong>: zeigt immer das Cover der neuesten Magazin-Ausgabe.</li>
 				</ul>
