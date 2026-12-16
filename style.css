@@ -4,7 +4,7 @@ Theme URI: https://www.goldor.ch/
 Author: Goldor
 Author URI: https://www.goldor.ch/
 Description: Modern block theme for the Goldor magazine site (DE/FR), migrated from the legacy Underscores-based classic theme.
-Version: 3.2.2
+Version: 3.3.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: goldor
@@ -3250,10 +3250,11 @@ nav.wp-block-query-pagination > * {
 	background: #000;
 }
 
-/* Lightbox (assets/lightbox.js): gallery images large on a dark ground,
-   paged with the arrows beside them. */
+/* Lightbox (assets/lightbox.js): gallery images and every other picture of
+   the text large on a dark ground, paged with the arrows beside them. */
 .gallery-item a[href],
-.wp-block-gallery figure.wp-block-image > img {
+.wp-block-gallery figure.wp-block-image > img,
+img.is-zoomable {
 	cursor: zoom-in;
 }
 

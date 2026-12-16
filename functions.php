@@ -122,14 +122,13 @@ function goldor_scripts() {
 add_action( 'wp_enqueue_scripts', 'goldor_scripts' );
 
 /**
- * Whether the entry has images for assets/lightbox.js: a gallery (shortcode or
- * block), or an image linked to its file.
+ * Whether the entry has images for assets/lightbox.js: a [gallery] shortcode
+ * or any image in the text (gallery blocks included).
  */
 function goldor_has_lightbox_images( $post_id ) {
 	$content = (string) get_post_field( 'post_content', $post_id );
-	return has_shortcode( $content, 'gallery' )
-		|| has_block( 'core/gallery', $content )
-		|| preg_match( '/<a\s[^>]*href=["\'][^"\']+\.(?:jpe?g|png|gif|webp|avif)["\'][^>]*>\s*<img/i', $content );
+	// Every picture in the text opens large by default, linked or not.
+	return has_shortcode( $content, 'gallery' ) || false !== stripos( $content, '<img' );
 }
 
 /*
@@ -254,7 +253,13 @@ add_filter( 'render_block_core/site-logo', 'goldor_site_logo_fallback', 10, 2 );
  * reach. With WPML that copy is made separately for each language, so the
  * French header showed a frozen snapshot. The menu's blocks are built here as
  * the navigation renders; a navigation with its own "ref" or with blocks of
- * its own is left alone, and without a primary menu core's fallback applies.
+ * its own is left alone.
+ *
+ * No menu sits at "primary" on staging (2026-12). German pages then keep
+ * core's fallback, the block navigation Goldor_Menu that the editors keep
+ * current (the classic German menu is from 2023). French pages take the
+ * French classic menu, Goldor_Menu_FR, which the editors maintain instead;
+ * without it they would get core's list of pages.
  */
 function goldor_main_nav_from_classic_menu( $parsed_block ) {
 	if ( 'core/navigation' !== $parsed_block['blockName']
@@ -265,7 +270,8 @@ function goldor_main_nav_from_classic_menu( $parsed_block ) {
 	}
 
 	$locations = get_nav_menu_locations();
-	$items     = empty( $locations['primary'] ) ? array() : wp_get_nav_menu_items( $locations['primary'], array( 'update_post_term_cache' => false ) );
+	$menu_id   = empty( $locations['primary'] ) ? goldor_main_menu_fallback_id() : (int) $locations['primary'];
+	$items     = $menu_id ? wp_get_nav_menu_items( $menu_id, array( 'update_post_term_cache' => false ) ) : array();
 	if ( empty( $items ) ) {
 		return $parsed_block;
 	}
@@ -282,6 +288,20 @@ function goldor_main_nav_from_classic_menu( $parsed_block ) {
 	return $parsed_block;
 }
 add_filter( 'render_block_data', 'goldor_main_nav_from_classic_menu' );
+
+/**
+ * The main menu when no menu is assigned to "primary": the translation of
+ * Goldor_Menu into the current language (Goldor_Menu_FR on French pages).
+ * 0 in the default language, which keeps the block navigation.
+ */
+function goldor_main_menu_fallback_id() {
+	$language = apply_filters( 'wpml_current_language', null );
+	if ( ! $language || apply_filters( 'wpml_default_language', null ) === $language ) {
+		return 0;
+	}
+	$menu = wp_get_nav_menu_object( 'goldor_menu' );
+	return $menu ? (int) apply_filters( 'wpml_object_id', $menu->term_id, 'nav_menu', false, $language ) : 0;
+}
 
 /**
  * Navigation blocks for the menu items under one parent: an item with
