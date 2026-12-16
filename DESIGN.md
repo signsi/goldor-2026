@@ -254,7 +254,7 @@ The **main action** of a view is fully round (999px): "Abonnieren" and its equal
 
 Form fields take a token 2px — enough to signal an editable field by platform convention, small enough to stay in the square family. They are the only element allowed to soften a corner at all; the navigation submenu band stays square.
 
-Borders are always 1px Hairline Grey, and images are never masked or feathered. Crops are fixed per role: cards `4/3`, the lead story `16/10`, portraits `3/4`. Cut-out product shots (file name contains "freigestellt") are not cropped at all: they sit whole on Paper White with 8% air and a hairline frame.
+Borders are always 1px Hairline Grey, and images are never masked or feathered. Crops are fixed per role: cards `4/3`, the lead story `16/10`, portraits `3/4`. Cut-out product shots (file name contains "freigestellt") and every image of a Lieferant, job or Marktplatz Anzeige (mostly logos) are not cropped at all: they sit whole on Paper White with 8% air and a hairline frame.
 
 ### Named Rules
 
@@ -317,7 +317,7 @@ The grid stays; sections whose content is different get a format that fits it.
 
 - **News (lead + list):** one lead story across two tracks (16/10 image, title at the h2 size), the following headlines as a thumbnail entry list in the third track.
 - **Jobs (table):** scanned, not read. Columns Stelle / Ort / Pensum / Datum; Arvo 1.125rem titles, Inter 0.875rem cells, a 1px ink rule under the head row and hairlines between rows. No author. Below 520px of column width (a container query, so it also applies in a narrow track) the rows become blocks: title first, then the filled cells on one line. Underneath, the follow-on link left and the secondary "Inserat aufgeben" button right.
-- **Marktplatz (tiles):** the four newest Anzeigen as 4:3 tiles, two to a row (also on phones), like the Marktplatz archive but smaller: Arvo 1.125rem title, date underneath. The same links row as the jobs table closes the column ("Zum Marktplatz" left, "Anzeige aufgeben" right).
+- **Marktplatz (tiles):** the four newest Anzeigen as the same tiles as the job and Marktplatz archives (4:3 frame, image shown whole on white with a hairline like a job logo, card title, date and category underneath), two to a row (also on phones). The same links row as the jobs table closes the column ("Zum Marktplatz" left, "Anzeige aufgeben" right).
 - **Kalender (big dates):** the date range is the largest thing in the row (Arvo, card size); title and place in Inter 600 below. An event that is on today turns its date Press Magenta Deep and says "Läuft gerade" next to a small magenta dot.
 - **Personen (portrait):** the card image stands upright at 3/4.
 - **Other language:** a card whose post is in the other language than the page (WPML fallback) carries a small outlined language code ("FR") before its title.

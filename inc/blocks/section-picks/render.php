@@ -1,8 +1,8 @@
 <?php
 /**
  * A homepage section: N posts of one type, as story cards, a compact date
- * list, a lead story beside a headline list, a table (Jobs) or small 4:3
- * tiles two to a row (Marktplatz), with an optional named-term taxonomy filter and an optional ad that takes
+ * list, a lead story beside a headline list, a table (Jobs) or the job and
+ * Marktplatz archive tiles two to a row (Marktplatz), with an optional named-term taxonomy filter and an optional ad that takes
  * over the whole section when active (used for the "Stellengesuche" slot).
  *
  * @package goldor
@@ -192,9 +192,8 @@ $section_link_label = $link_label ? $link_label : __( 'Alle Einträge', 'goldor'
 				echo goldor_render_story_card( // phpcs:ignore WordPress.Security.EscapeOutput
 					get_the_ID(),
 					array(
-						'variant'    => 'tile',
-						'image_size' => 'medium',
-						'excerpt'    => false,
+						'variant' => 'card',
+						'excerpt' => false,
 					)
 				);
 			endwhile;

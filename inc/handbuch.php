@@ -111,7 +111,7 @@ function goldor_handbuch_sections() {
 				<h3>Was sich selbst füllt</h3>
 				<ul>
 					<li><strong>News</strong> und <strong>Aus dem Fachmagazin</strong>: die neuesten Beiträge; was oben schon steht, wird übersprungen. Die Reiter Jewellery, Watches, Stones und Trade führen zu den Kategorien.</li>
-					<li><strong>Jobs</strong> und <strong>Marktplatz</strong>: die neuesten drei Inserate.</li>
+					<li><strong>Jobs</strong>: die neuesten drei Inserate als Tabelle. <strong>Marktplatz</strong>: die neuesten vier Anzeigen als Kacheln, wie bei den Stelleninseraten.</li>
 					<li><strong>Personen &amp; Messen</strong>: links der Personen-Beitrag mit Häkchen <strong>„auf der Homepage anzeigen“</strong> (sonst der neueste), rechts die nächsten vier Termine aus dem Kalender. Eine Messe, die gerade läuft, trägt „Läuft gerade“.</li>
 					<li><strong>Abo-Band</strong>: zeigt immer das Cover der neuesten Magazin-Ausgabe.</li>
 				</ul>
@@ -186,11 +186,11 @@ function goldor_handbuch_sections() {
 						<tr><th scope="row">Titelbild randlos (volle Breite)</th><td>Querformat, Zuschnitt 9:4, auf Handys 3:2</td><td>1600 × 1067&nbsp;px</td><td>2400 × 1600&nbsp;px</td></tr>
 						<tr><th scope="row">Titelbild in Textbreite</th><td>beliebig, wird ganz gezeigt</td><td>1360&nbsp;px breit</td><td>1600&nbsp;px breit</td></tr>
 						<tr><th scope="row">Top-Story auf der Startseite</th><td>Zuschnitt 16:10, auf Handys 4:3</td><td>1800 × 1125&nbsp;px</td><td>2400 × 1600&nbsp;px</td></tr>
-						<tr><th scope="row">Karten (News, Fachartikel, Marktplatz, Übersichten)</th><td>Zuschnitt 4:3</td><td>1200 × 900&nbsp;px</td><td>1600 × 1200&nbsp;px</td></tr>
+						<tr><th scope="row">Karten (News, Fachartikel, Übersichten)</th><td>Zuschnitt 4:3</td><td>1200 × 900&nbsp;px</td><td>1600 × 1200&nbsp;px</td></tr>
 						<tr><th scope="row">Porträt (Personen)</th><td>Zuschnitt 3:4, Hochformat</td><td>900 × 1200&nbsp;px</td><td>1200 × 1600&nbsp;px</td></tr>
 						<tr><th scope="row">Autorenbild</th><td>quadratisch 1:1</td><td>400 × 400&nbsp;px</td><td>800 × 800&nbsp;px</td></tr>
 						<tr><th scope="row">Magazin-Cover</th><td>Hochformat 3:4</td><td>840 × 1120&nbsp;px</td><td>1200 × 1600&nbsp;px</td></tr>
-						<tr><th scope="row">Logo (Lieferant, Stelleninserat)</th><td>beliebig, wird ganz gezeigt</td><td>600&nbsp;px breit</td><td>1200&nbsp;px breit</td></tr>
+						<tr><th scope="row">Logo oder Bild (Lieferant, Stelleninserat, Marktplatz)</th><td>beliebig, wird ganz gezeigt</td><td>600&nbsp;px breit</td><td>1200&nbsp;px breit</td></tr>
 						<tr><th scope="row">Bild im Text</th><td>beliebig, füllt die Textspalte (680&nbsp;px)</td><td>1360&nbsp;px breit</td><td>1600&nbsp;px breit</td></tr>
 						<tr><th scope="row">Galerie als Slider</th><td>Zuschnitt 3:2</td><td>1360 × 907&nbsp;px</td><td>1800 × 1200&nbsp;px</td></tr>
 						<tr><th scope="row">Seitenhintergrund</th><td>Querformat 16:9</td><td>1920 × 1080&nbsp;px</td><td>2560 × 1440&nbsp;px</td></tr>
@@ -214,14 +214,14 @@ function goldor_handbuch_sections() {
 				</ul>
 
 				<h3>Logos und freigestellte Bilder</h3>
-				<p>Logos von Lieferanten und Stelleninseraten zeigt das Theme immer ganz, auf Weiss und mit Rand, ebenso Produktbilder mit „freigestellt“ oder „freisteller“ im Dateinamen. Hier gilt kein Format; wichtig sind genug Pixel und wenig leerer Rand im Bild selbst, sonst wirkt das Logo klein.</p>
+				<p>Bilder von Lieferanten, Stelleninseraten und Marktplatz-Anzeigen zeigt das Theme immer ganz, auf Weiss und mit Rand, ebenso Produktbilder mit „freigestellt“ oder „freisteller“ im Dateinamen. Hier gilt kein Format; wichtig sind genug Pixel und wenig leerer Rand im Bild selbst, sonst wirkt das Logo klein.</p>
 				<ul>
 					<li>Als <strong>PNG</strong> mit transparentem oder weissem Hintergrund, nicht als JPEG (unscharfe Kanten um Schrift).</li>
 					<li>Den Rand um das Logo vor dem Hochladen knapp abschneiden.</li>
 				</ul>
 
 				<h3>Marktplatz</h3>
-				<p>Anzeigen im Marktplatz erscheinen als Kacheln im Format 4:3. Fotos von Werkzeug, Ladeneinrichtung oder Geschäftsräumen am besten im Querformat 4:3 aufnehmen, das Objekt mittig. Ein Firmenlogo als einziges Bild wird beschnitten; besser ein Foto verwenden oder das Logo mit „freigestellt“ im Dateinamen hochladen.</p>
+				<p>Anzeigen im Marktplatz erscheinen als dieselben Kacheln wie die Stelleninserate: Das Bild steht ganz in einem 4:3-Rahmen, auf Weiss und mit Rand, nichts wird abgeschnitten. Ein Logo eignet sich deshalb genauso wie ein Foto. Fotos füllen den Rahmen am besten im Querformat 4:3.</p>
 
 				<h3>Seitenhintergrund</h3>
 				<p>Das Bild unter ' . $reading . ' → <strong>Seitenhintergrund</strong> füllt den ganzen Bildschirm, sichtbar sind aber nur die Streifen links und rechts der Seite, auf breiten Bildschirmen. Die Mitte bleibt verdeckt: Das Motiv sollte also an den Rändern wirken, etwa eine ruhige Textur oder ein Muster. Querformat 16:9, als JPEG höchstens etwa 400&nbsp;KB, weil es auf jeder Seite geladen wird.</p>
