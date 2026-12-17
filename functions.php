@@ -475,22 +475,40 @@ function goldor_favicons() {
 }
 add_action( 'wp_head', 'goldor_favicons', 1 );
 
-function goldor_analytics() {
-	// Only count visits on the live site, not on local or staging copies.
-	if ( 'production' !== wp_get_environment_type() ) {
+/*
+ * Google Tag Manager. GA4 (G-4JX00LB4BM) runs as a tag inside the container,
+ * not as its own snippet, so visits are not counted twice.
+ * Only on the live site, not on local or staging copies.
+ */
+const GOLDOR_GTM_ID = 'GTM-N685KT9M';
+
+function goldor_track_visits() {
+	return 'production' === wp_get_environment_type();
+}
+
+function goldor_gtm_head() {
+	if ( ! goldor_track_visits() ) {
 		return;
 	}
 	?>
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-4JX00LB4BM"></script>
-	<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag() { dataLayer.push(arguments); }
-		gtag('js', new Date());
-		gtag('config', 'G-4JX00LB4BM');
-	</script>
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','<?php echo esc_js( GOLDOR_GTM_ID ); ?>');</script>
 	<?php
 }
-add_action( 'wp_head', 'goldor_analytics' );
+add_action( 'wp_head', 'goldor_gtm_head', 2 );
+
+function goldor_gtm_body() {
+	if ( ! goldor_track_visits() ) {
+		return;
+	}
+	?>
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?php echo esc_attr( GOLDOR_GTM_ID ); ?>" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+	<?php
+}
+add_action( 'wp_body_open', 'goldor_gtm_body' );
 
 /*
  * Excerpts
