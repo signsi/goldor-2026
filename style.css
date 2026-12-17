@@ -4,7 +4,7 @@ Theme URI: https://www.goldor.ch/
 Author: Goldor
 Author URI: https://www.goldor.ch/
 Description: Modern block theme for the Goldor magazine site (DE/FR), migrated from the legacy Underscores-based classic theme.
-Version: 3.3.3
+Version: 3.3.4
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: goldor
@@ -4324,9 +4324,23 @@ a.no-link {
 	}
 }
 
+/* With a page background the page is a box 2 gutters wider (1260px), so the
+   skyscraper (160px, 20px from the edge) needs 1660px before it clears it. */
+@media (max-width: 1660px) {
+	body.has-page-background .ad-slot.skyscraper {
+		display: none;
+	}
+}
+
 /* From there on the skyscraper shows itself, so its stand-in steps back. */
 @media (min-width: 1561px) {
-	.section--ad:has(.is-skyscraper-fallback) {
+	body:not(.has-page-background) .section--ad:has(.is-skyscraper-fallback) {
+		display: none;
+	}
+}
+
+@media (min-width: 1661px) {
+	body.has-page-background .section--ad:has(.is-skyscraper-fallback) {
 		display: none;
 	}
 }
