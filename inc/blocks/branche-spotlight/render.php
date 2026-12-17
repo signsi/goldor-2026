@@ -18,6 +18,9 @@ $pick = function ( $post_type, $exclude = array() ) {
 			'posts_per_page' => 1,
 			'no_found_rows'  => true,
 			'fields'         => 'ids',
+			// Let WPML keep to the current language: on /fr/ the French
+			// Personen, not the newest German entry.
+			'suppress_filters' => false,
 			'post__not_in'   => array_merge( $exclude, goldor_rendered_post_ids() ),
 		);
 		if ( $flagged ) {
