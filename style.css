@@ -702,10 +702,14 @@ ul.taxonomy-filter-links li.is-active a {
 	transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.theme-toggle:hover,
-.phone-link:hover {
-	color: var(--gd-primary-dark);
-	background: var(--gd-sand);
+/* Only where a pointer can hover: on a phone a tap leaves :hover stuck, and
+   the moon kept its sand disc after switching. */
+@media (hover: hover) {
+	.theme-toggle:hover,
+	.phone-link:hover {
+		color: var(--gd-primary-dark);
+		background: var(--gd-sand);
+	}
 }
 
 .theme-toggle:focus-visible,
