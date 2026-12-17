@@ -476,6 +476,10 @@ function goldor_favicons() {
 add_action( 'wp_head', 'goldor_favicons', 1 );
 
 function goldor_analytics() {
+	// Only count visits on the live site, not on local or staging copies.
+	if ( 'production' !== wp_get_environment_type() ) {
+		return;
+	}
 	?>
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-4JX00LB4BM"></script>
 	<script>
