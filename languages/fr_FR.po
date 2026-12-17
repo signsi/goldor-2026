@@ -98,7 +98,7 @@ msgstr "Toutes les éditions"
 #: block-theme-logic.php:725
 #: inc/i18n.php:64
 msgid "Marktplatz"
-msgstr "Place de marché"
+msgstr "Place du marché"
 
 #: block-theme-logic.php:727
 #: inc/i18n.php:79
@@ -508,7 +508,7 @@ msgstr "Accès en ligne à tous les articles"
 
 #: inc/i18n.php:51
 msgid "Newsletter mit Stellen und Marktplatz"
-msgstr "Newsletter avec emplois et place de marché"
+msgstr "Newsletter avec emplois et place du marché"
 
 #: inc/i18n.php:52
 msgid "Jetzt abonnieren"
@@ -536,7 +536,7 @@ msgstr "Tous les postes ouverts"
 
 #: inc/i18n.php:65
 msgid "Zum Marktplatz"
-msgstr "Vers la place de marché"
+msgstr "Vers la place du marché"
 
 #: inc/i18n.php:66
 msgid "Anzeige aufgeben"
