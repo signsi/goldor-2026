@@ -115,7 +115,7 @@ function goldor_ad_guide_page() {
 				</div>
 				<div>
 					<dt>Skyscraper</dt>
-					<dd>Rechts neben der Seite, direkt unter dem Header – auf der Startseite, den Übersichten und normalen Seiten, nicht in einzelnen Beiträgen (dort würde er das Bild verdecken). Erst ab einem Bildschirm von 1561&nbsp;px Breite sichtbar. Mitlaufen beim Scrollen ist pro Anzeige schaltbar.</dd>
+					<dd>Rechts neben der Seite, direkt unter dem Header – auf der Startseite, den Übersichten und normalen Seiten, nicht in einzelnen Beiträgen (dort würde er das Bild verdecken). Erst ab einem Bildschirm von 1561&nbsp;px Breite sichtbar, mit Seitenhintergrund ab 1661&nbsp;px. Mitlaufen beim Scrollen ist pro Anzeige schaltbar.</dd>
 				</div>
 				<div>
 					<dt>Halfpage</dt>

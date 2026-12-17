@@ -84,6 +84,20 @@ require get_template_directory() . '/inc/cli.php';
 /*
  * Assets
  */
+
+/*
+ * LiteSpeed (live) would merge the theme stylesheet into one file that loads
+ * before WordPress's global styles. Core's block-gap rule for flow groups then
+ * wins over the theme's resets: header icons and the hero's side column sit
+ * 24px too low. Left out of that merge, it stays after the global styles.
+ */
+function goldor_style_no_optimize( $tag, $handle ) {
+	if ( 'goldor-style' === $handle ) {
+		$tag = str_replace( '<link ', '<link data-no-optimize="1" ', $tag );
+	}
+	return $tag;
+}
+add_filter( 'style_loader_tag', 'goldor_style_no_optimize', 10, 2 );
 function goldor_scripts() {
 	// The file's own date, not the theme version: that never changes between
 	// edits, so browsers kept serving the old stylesheet from their cache.
