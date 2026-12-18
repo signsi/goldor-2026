@@ -4,7 +4,7 @@ Theme URI: https://www.goldor.ch/
 Author: Goldor
 Author URI: https://www.goldor.ch/
 Description: Modern block theme for the Goldor magazine site (DE/FR), migrated from the legacy Underscores-based classic theme.
-Version: 3.3.4
+Version: 3.3.5
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: goldor
@@ -2046,13 +2046,19 @@ a.story-card__category {
 	margin-inline: auto;
 }
 
-/* Starts below the service bar and the full header, and scrolls away with the page. */
+/* Starts below the service bar and the full header, and scrolls away with the page.
+   Its left edge hangs 20px beside the page, not off the window's right edge. */
 .ad-slot.skyscraper {
 	position: absolute;
 	top: 200px;
-	right: 20px;
+	left: calc(50% + var(--gd-content) / 2 + 20px);
 	width: 160px;
 	z-index: 5;
+}
+
+/* With a page background it sits beside the box instead of the content column. */
+body.has-page-background .ad-slot.skyscraper {
+	left: calc(50% + var(--gd-box) / 2 + 20px);
 }
 
 .admin-bar .ad-slot.skyscraper {
@@ -4329,7 +4335,7 @@ a.no-link {
 }
 
 /* With a page background the page is a box 2 gutters wider (1260px), so the
-   skyscraper (160px, 20px from the edge) needs 1660px before it clears it. */
+   skyscraper (20px beside it, 160px wide) needs 1660px to fit in the window. */
 @media (max-width: 1660px) {
 	body.has-page-background .ad-slot.skyscraper {
 		display: none;
